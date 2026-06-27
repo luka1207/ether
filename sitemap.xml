@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://etherstudio.al/</loc><lastmod>2025-01-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://etherstudio.al/#services</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://etherstudio.al/#work</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://etherstudio.al/#pricing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://etherstudio.al/#contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://etherstudio.al/#blog</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+</urlset>
