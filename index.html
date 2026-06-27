@@ -89,7 +89,7 @@
   <div class="live-chat" id="liveChat">
     <button class="live-chat__bubble" aria-label="Hap chat-in e live">
       <strong><span class="live-chat__dot" aria-hidden="true"></span>Ether Studio</strong>
-      Na shkruani — përgjigjemi brenda 2 orëve
+      <span data-i18n="chat.bubbleText">Na shkruani — përgjigjemi brenda 2 orëve</span>
     </button>
   </div>
 
@@ -99,16 +99,16 @@
       <div class="chat-panel__avatar" aria-hidden="true">ES</div>
       <div class="chat-panel__info">
         <div class="chat-panel__name">Ether Studio</div>
-        <div class="chat-panel__status">Online tani</div>
+        <div class="chat-panel__status" data-i18n="chat.online">Online tani</div>
       </div>
       <button class="chat-panel__close" id="chatClose" aria-label="Mbyll chat-in">✕</button>
     </div>
     <div class="chat-panel__messages" id="chatMessages">
-      <div class="chat-msg chat-msg--bot">Mirëdita! Si mund t'ju ndihmojmë sot?</div>
+      <div class="chat-msg chat-msg--bot" data-i18n="chat.greeting">Mirëdita! Si mund t'ju ndihmojmë sot?</div>
       <div class="chat-msg chat-msg--bot">Na tregoni për projektin tuaj dhe do t'ju dërgojmë një propozim brenda 24 orëve.</div>
     </div>
     <div class="chat-panel__input-row">
-      <input class="chat-panel__input" id="chatInput" type="text" placeholder="Shkruani mesazhin..." aria-label="Mesazhi juaj"/>
+      <input class="chat-panel__input" id="chatInput" type="text" placeholder="Shkruani mesazhin..." aria-label="Mesazhi juaj" data-i18n-placeholder="chat.placeholder"/>
       <button class="chat-panel__send" id="chatSend" aria-label="Dërgoni">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
@@ -119,12 +119,12 @@
   <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
     <div class="cookie-banner__inner">
       <div class="cookie-banner__text">
-        <strong>Cookies</strong>
-        <p>Përdorim cookies për të përmirësuar përvojën tuaj. Duke vazhduar, pranoni <a href="#">politikën tonë</a>.</p>
+        <strong data-i18n="cookie.title">Cookies</strong>
+        <p><span data-i18n="cookie.text">Përdorim cookies për të përmirësuar përvojën tuaj. Duke vazhduar, pranoni</span> <a href="#" data-i18n="cookie.policyLink">politikën tonë</a>.</p>
       </div>
       <div class="cookie-banner__actions">
-        <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Pranoj</button>
-        <button class="cookie-banner__btn cookie-banner__btn--decline" id="cookieDecline">Jo faleminderit</button>
+        <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept" data-i18n="cookie.accept">Pranoj</button>
+        <button class="cookie-banner__btn cookie-banner__btn--decline" id="cookieDecline" data-i18n="cookie.decline">Jo faleminderit</button>
       </div>
     </div>
   </div>
@@ -168,18 +168,18 @@
       <span>ETHER<span class="nav__dot">.</span></span>
     </a>
     <ul class="nav__links">
-      <li><a href="#services" class="nav__link" data-section="services">Shërbimet</a></li>
-      <li><a href="#work" class="nav__link" data-section="work">Projektet</a></li>
-      <li><a href="#about" class="nav__link" data-section="about">Rreth nesh</a></li>
-      <li><a href="#pricing" class="nav__link" data-section="pricing">Çmimet</a></li>
-      <li><a href="#blog" class="nav__link" data-section="blog">Blog</a></li>
+      <li><a href="#services" class="nav__link" data-section="services" data-i18n="nav.services">Shërbimet</a></li>
+      <li><a href="#work" class="nav__link" data-section="work" data-i18n="nav.work">Projektet</a></li>
+      <li><a href="#about" class="nav__link" data-section="about" data-i18n="nav.about">Rreth nesh</a></li>
+      <li><a href="#pricing" class="nav__link" data-section="pricing" data-i18n="nav.pricing">Çmimet</a></li>
+      <li><a href="#blog" class="nav__link" data-section="blog" data-i18n="nav.blog">Blog</a></li>
     </ul>
     <div class="nav__availability" aria-label="Status disponibilitetit">
       <span class="nav__availability-dot" aria-hidden="true"></span>
-      <span>Pranojmë projekte</span>
+      <span data-i18n="nav.available">Pranojmë projekte</span>
     </div>
     <a href="#contact" class="nav__cta btn--magnetic">
-      <span>Fillo Projektin</span>
+      <span data-i18n="nav.startProject">Fillo Projektin</span>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M7 2L12 7L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     </a>
     <button class="nav__menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -188,12 +188,12 @@
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <ul class="mobile-menu__list">
-      <li><a href="#services" class="mobile-menu__link" data-index="01">Shërbimet</a></li>
-      <li><a href="#work" class="mobile-menu__link" data-index="02">Projektet</a></li>
-      <li><a href="#about" class="mobile-menu__link" data-index="03">Rreth nesh</a></li>
-      <li><a href="#pricing" class="mobile-menu__link" data-index="04">Çmimet</a></li>
-      <li><a href="#blog" class="mobile-menu__link" data-index="05">Blog</a></li>
-      <li><a href="#contact" class="mobile-menu__link" data-index="06">Kontakt</a></li>
+      <li><a href="#services" class="mobile-menu__link" data-index="01" data-i18n="nav.services">Shërbimet</a></li>
+      <li><a href="#work" class="mobile-menu__link" data-index="02" data-i18n="nav.work">Projektet</a></li>
+      <li><a href="#about" class="mobile-menu__link" data-index="03" data-i18n="nav.about">Rreth nesh</a></li>
+      <li><a href="#pricing" class="mobile-menu__link" data-index="04" data-i18n="nav.pricing">Çmimet</a></li>
+      <li><a href="#blog" class="mobile-menu__link" data-index="05" data-i18n="nav.blog">Blog</a></li>
+      <li><a href="#contact" class="mobile-menu__link" data-index="06" data-i18n="nav.contact">Kontakt</a></li>
     </ul>
     <div class="mobile-menu__footer">
       <span>© 2025 Ether Studio</span>
@@ -216,37 +216,37 @@
       <div class="hero__left">
         <div class="hero__eyebrow clip-reveal">
           <span class="hero__dot"></span>
-          <span>Studio disponibël — Pranojmë projekte të reja</span>
+          <span data-i18n="hero.eyebrow">Studio disponibël — Pranojmë projekte të reja</span>
         </div>
         <h1 class="hero__headline">
-          <span class="hero__line clip-reveal" data-delay="0.05">Ne ndërtojmë</span>
+          <span class="hero__line clip-reveal" data-delay="0.05" data-i18n="hero.line1">Ne ndërtojmë</span>
           <span class="hero__line hero__line--italic clip-reveal" data-delay="0.15">
             <span class="typewriter" id="typewriter"></span>
           </span>
-          <span class="hero__line clip-reveal" data-delay="0.25">dixhitale</span>
+          <span class="hero__line clip-reveal" data-delay="0.25" data-i18n="hero.line2">dixhitale</span>
         </h1>
-        <p class="hero__sub reveal-up" data-delay="0.4">Nga faqet web të shpejta deri tek sistemet komplekse — çdo piksel dhe çdo linjë kodi me qëllim.</p>
+        <p class="hero__sub reveal-up" data-delay="0.4" data-i18n="hero.sub">Nga faqet web të shpejta deri tek sistemet komplekse — çdo piksel dhe çdo linjë kodi me qëllim.</p>
         <div class="hero__actions reveal-up" data-delay="0.5">
           <a href="#work" class="btn btn--primary btn--ripple btn--magnetic">
-            <span>Shiko Projektet</span>
+            <span data-i18n="hero.cta1">Shiko Projektet</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
-          <a href="#calculator" class="btn btn--ghost btn--magnetic">Kalkulo çmimin</a>
+          <a href="#calculator" class="btn btn--ghost btn--magnetic" data-i18n="hero.cta2">Kalkulo çmimin</a>
         </div>
         <div class="hero__stats reveal-up" data-delay="0.6">
           <div class="hero__stat">
             <span class="hero__stat-number odometer" data-count="47">0</span>
-            <span class="hero__stat-label">Projekte</span>
+            <span class="hero__stat-label" data-i18n="hero.stat1">Projekte</span>
           </div>
           <div class="hero__stat-divider"></div>
           <div class="hero__stat">
             <span class="hero__stat-number odometer" data-count="6">0</span>
-            <span class="hero__stat-label">Vite</span>
+            <span class="hero__stat-label" data-i18n="hero.stat2">Vite</span>
           </div>
           <div class="hero__stat-divider"></div>
           <div class="hero__stat">
             <span class="hero__stat-number odometer" data-count="98">0</span>
-            <span class="hero__stat-label">% Kënaqur</span>
+            <span class="hero__stat-label" data-i18n="hero.stat3">% Kënaqur</span>
           </div>
         </div>
       </div>
@@ -306,7 +306,7 @@
   <!-- TRUSTED BY -->
   <section class="trusted">
     <div class="trusted__container">
-      <span class="trusted__label">Besuar nga</span>
+      <span class="trusted__label" data-i18n="trusted.label">Besuar nga</span>
       <div class="trusted__logos">
         <div class="trusted__logo" data-tooltip="Priska Electronics">PE</div>
         <div class="trusted__logo" data-tooltip="Mobileri Priska">MP</div>
@@ -323,7 +323,7 @@
   <!-- MEDIA BAR -->
   <div class="media-bar" aria-label="E featured in">
     <div class="media-bar__container">
-      <span class="media-bar__label">Featured in</span>
+      <span class="media-bar__label" data-i18n="media.label">Featured in</span>
       <div class="media-bar__logos">
         <span class="media-bar__logo">Albanian Post</span>
         <span class="media-bar__logo">StartupAL</span>
@@ -338,23 +338,23 @@
     <div class="live-stats__inner">
       <div class="live-stats__item">
         <span class="live-stats__dot" aria-hidden="true"></span>
-        <span class="live-stats__label">Vizitorë aktiv sot</span>
+        <span class="live-stats__label" data-i18n="stats.visitors">Vizitorë aktiv sot</span>
         <span class="live-stats__val" id="statVisitors">—</span>
       </div>
       <div class="live-stats__sep" aria-hidden="true">|</div>
       <div class="live-stats__item">
-        <span class="live-stats__label">Projekte të nisura këtë muaj</span>
+        <span class="live-stats__label" data-i18n="stats.projects">Projekte të nisura këtë muaj</span>
         <span class="live-stats__val" id="statProjects">—</span>
       </div>
       <div class="live-stats__sep" aria-hidden="true">|</div>
       <div class="live-stats__item">
-        <span class="live-stats__label">Commit-e sot</span>
+        <span class="live-stats__label" data-i18n="stats.commits">Commit-e sot</span>
         <span class="live-stats__val" id="statCommits">—</span>
       </div>
       <div class="live-stats__sep" aria-hidden="true">|</div>
       <div class="live-stats__item">
-        <span class="live-stats__label">Koha mesatare e përgjigjes</span>
-        <span class="live-stats__val">2 orë</span>
+        <span class="live-stats__label" data-i18n="stats.responseLabel">Koha mesatare e përgjigjes</span>
+        <span class="live-stats__val" data-i18n="stats.responseVal">2 orë</span>
       </div>
     </div>
   </div>
@@ -362,79 +362,79 @@
   <!-- HORIZONTAL SCROLL PROJECTS -->
   <section class="h-scroll" aria-labelledby="hscroll-title">
     <div class="h-scroll__header">
-      <span class="section-label reveal-up">/ Projektet — Scroll →</span>
-      <h2 class="section-title reveal-up" data-delay="0.1" id="hscroll-title">Punë e zgjedhur</h2>
+      <span class="section-label reveal-up" data-i18n="hscroll.label">/ Projektet — Scroll →</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" id="hscroll-title" data-i18n="work.title">Punë e zgjedhur</h2>
     </div>
     <div class="h-scroll__track-wrap" role="region" aria-label="Projekte — scroll horizontalisht" tabindex="0">
       <div class="h-scroll__track">
         <div class="h-scroll__card">
           <div class="h-scroll__card-img h-scroll__card-img--blue"><div class="h-scroll__card-img-inner"><div class="h-scroll__card-line h-scroll__card-line--accent"></div><div class="h-scroll__card-line h-scroll__card-line--mid"></div><div class="h-scroll__card-line h-scroll__card-line--short"></div></div></div>
-          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">E-Commerce</span><h3 class="h-scroll__card-title">Priska Electronics</h3><p class="h-scroll__card-desc">Faqe dyqani bilinguiste me katalog, filtra dhe integrim WhatsApp.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">HTML/CSS/JS</span><span class="h-scroll__card-tag">PWA</span><span class="h-scroll__card-tag">Vercel</span></div></div>
+          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">E-Commerce</span><h3 class="h-scroll__card-title">Priska Electronics</h3><p class="h-scroll__card-desc" data-i18n="hscroll.desc1">Faqe dyqani bilinguiste me katalog, filtra dhe integrim WhatsApp.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">HTML/CSS/JS</span><span class="h-scroll__card-tag">PWA</span><span class="h-scroll__card-tag">Vercel</span></div></div>
         </div>
         <div class="h-scroll__card">
           <div class="h-scroll__card-img h-scroll__card-img--amber"><div class="h-scroll__card-img-inner"><div class="h-scroll__card-line h-scroll__card-line--accent"></div><div class="h-scroll__card-line h-scroll__card-line--mid"></div><div class="h-scroll__card-line h-scroll__card-line--short"></div></div></div>
-          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">Web Design</span><h3 class="h-scroll__card-title">Mobileri Priska</h3><p class="h-scroll__card-desc">Faqe luksike me animacione scroll cinematike dhe dizajn dark.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">BEM</span><span class="h-scroll__card-tag">GSAP-style</span><span class="h-scroll__card-tag">Dark</span></div></div>
+          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">Web Design</span><h3 class="h-scroll__card-title">Mobileri Priska</h3><p class="h-scroll__card-desc" data-i18n="hscroll.desc2">Faqe luksike me animacione scroll cinematike dhe dizajn dark.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">BEM</span><span class="h-scroll__card-tag">GSAP-style</span><span class="h-scroll__card-tag">Dark</span></div></div>
         </div>
         <div class="h-scroll__card">
           <div class="h-scroll__card-img h-scroll__card-img--green"><div class="h-scroll__card-img-inner"><div class="h-scroll__card-line h-scroll__card-line--accent"></div><div class="h-scroll__card-line h-scroll__card-line--mid"></div><div class="h-scroll__card-line h-scroll__card-line--short"></div></div></div>
-          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">SaaS</span><h3 class="h-scroll__card-title">NutriTrack</h3><p class="h-scroll__card-desc">Platformë dietologjike me auth multi-rol, charts dhe chat real-time.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">Next.js</span><span class="h-scroll__card-tag">Supabase</span><span class="h-scroll__card-tag">React</span></div></div>
+          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">SaaS</span><h3 class="h-scroll__card-title">NutriTrack</h3><p class="h-scroll__card-desc" data-i18n="hscroll.desc3">Platformë dietologjike me auth multi-rol, charts dhe chat real-time.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">Next.js</span><span class="h-scroll__card-tag">Supabase</span><span class="h-scroll__card-tag">React</span></div></div>
         </div>
         <div class="h-scroll__card">
           <div class="h-scroll__card-img h-scroll__card-img--violet"><div class="h-scroll__card-img-inner"><div class="h-scroll__card-line h-scroll__card-line--accent"></div><div class="h-scroll__card-line h-scroll__card-line--mid"></div><div class="h-scroll__card-line h-scroll__card-line--short"></div></div></div>
-          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">Travel</span><h3 class="h-scroll__card-title">AMAL Travel</h3><p class="h-scroll__card-desc">Agjenci udhëtimesh me AI chat, harta Leaflet.js dhe dark/light mode.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">AI-Powered</span><span class="h-scroll__card-tag">Bilingual</span><span class="h-scroll__card-tag">PWA</span></div></div>
+          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">Travel</span><h3 class="h-scroll__card-title">AMAL Travel</h3><p class="h-scroll__card-desc" data-i18n="hscroll.desc4">Agjenci udhëtimesh me AI chat, harta Leaflet.js dhe dark/light mode.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">AI-Powered</span><span class="h-scroll__card-tag">Bilingual</span><span class="h-scroll__card-tag">PWA</span></div></div>
         </div>
         <div class="h-scroll__card">
           <div class="h-scroll__card-img h-scroll__card-img--pink"><div class="h-scroll__card-img-inner"><div class="h-scroll__card-line h-scroll__card-line--accent"></div><div class="h-scroll__card-line h-scroll__card-line--mid"></div><div class="h-scroll__card-line h-scroll__card-line--short"></div></div></div>
-          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">PWA</span><h3 class="h-scroll__card-title">Xing Score Tracker</h3><p class="h-scroll__card-desc">Aplikacion lojë kartash me gjurmim rezultatesh, instalueshëm si app native.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">Vanilla JS</span><span class="h-scroll__card-tag">iOS</span><span class="h-scroll__card-tag">PWA</span></div></div>
+          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">PWA</span><h3 class="h-scroll__card-title">Xing Score Tracker</h3><p class="h-scroll__card-desc" data-i18n="hscroll.desc5">Aplikacion lojë kartash me gjurmim rezultatesh, instalueshëm si app native.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">Vanilla JS</span><span class="h-scroll__card-tag">iOS</span><span class="h-scroll__card-tag">PWA</span></div></div>
         </div>
         <div class="h-scroll__card">
           <div class="h-scroll__card-img h-scroll__card-img--cyan"><div class="h-scroll__card-img-inner"><div class="h-scroll__card-line h-scroll__card-line--accent"></div><div class="h-scroll__card-line h-scroll__card-line--mid"></div><div class="h-scroll__card-line h-scroll__card-line--short"></div></div></div>
-          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">Dashboard</span><h3 class="h-scroll__card-title">Admin Panel Pro</h3><p class="h-scroll__card-desc">Panel administrimi me role-based auth, analytics dhe menaxhim përmbajtjeje.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">React</span><span class="h-scroll__card-tag">Auth</span><span class="h-scroll__card-tag">Analytics</span></div></div>
+          <div class="h-scroll__card-body"><span class="h-scroll__card-cat">Dashboard</span><h3 class="h-scroll__card-title">Admin Panel Pro</h3><p class="h-scroll__card-desc" data-i18n="hscroll.desc6">Panel administrimi me role-based auth, analytics dhe menaxhim përmbajtjeje.</p><div class="h-scroll__card-tags"><span class="h-scroll__card-tag">React</span><span class="h-scroll__card-tag">Auth</span><span class="h-scroll__card-tag">Analytics</span></div></div>
         </div>
       </div>
     </div>
     <div class="h-scroll__hint" aria-hidden="true">
       <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M2 6h16M12 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      Drag ose scroll për të parë më shumë
+      <span data-i18n="hscroll.hint">Drag ose scroll për të parë më shumë</span>
     </div>
   </section>
   <!-- SERVICES -->
   <section class="services" id="services">
     <div class="services__container">
       <div class="services__header">
-        <span class="section-label reveal-up">/ 01 — Shërbimet</span>
-        <h2 class="section-title reveal-up" data-delay="0.1">Çfarë ndërtojmë</h2>
+        <span class="section-label reveal-up" data-i18n="services.label">/ 01 — Shërbimet</span>
+        <h2 class="section-title reveal-up" data-delay="0.1" data-i18n="services.title">Çfarë ndërtojmë</h2>
       </div>
       <div class="services__grid">
         <article class="service-card glass-card reveal-up" data-delay="0.1" data-tooltip="Faqe të shpejta dhe responsive">
           <div class="service-card__number">01</div>
           <div class="service-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 12L12 16L8 20M15 20H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-          <h3 class="service-card__title">Faqe Web Profesionale</h3>
-          <p class="service-card__desc">Faqe moderne, të shpejta dhe responsive — ndërtuara me HTML/CSS/JS ose framework-e moderne. SEO-optimized nga baza.</p>
+          <h3 class="service-card__title" data-i18n="services.card1.title">Faqe Web Profesionale</h3>
+          <p class="service-card__desc" data-i18n="services.card1.desc">Faqe moderne, të shpejta dhe responsive — ndërtuara me HTML/CSS/JS ose framework-e moderne. SEO-optimized nga baza.</p>
           <div class="service-card__tags"><span>Landing Page</span><span>Portfolio</span><span>Corporate</span></div>
           <div class="service-card__arrow">→</div>
         </article>
         <article class="service-card glass-card reveal-up" data-delay="0.2" data-tooltip="Platforma dhe dashboards">
           <div class="service-card__number">02</div>
           <div class="service-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 8H26M6 16H18M6 24H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="24" cy="22" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M27 25L29 27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-          <h3 class="service-card__title">Sisteme & Platforma</h3>
-          <p class="service-card__desc">Platforma të personalizuara për menaxhimin e biznesit, regjistrime, dashboards dhe automatizime — scalable dhe të qëndrueshme.</p>
+          <h3 class="service-card__title" data-i18n="services.card2.title">Sisteme & Platforma</h3>
+          <p class="service-card__desc" data-i18n="services.card2.desc">Platforma të personalizuara për menaxhimin e biznesit, regjistrime, dashboards dhe automatizime — scalable dhe të qëndrueshme.</p>
           <div class="service-card__tags"><span>CMS</span><span>Dashboard</span><span>Automation</span></div>
           <div class="service-card__arrow">→</div>
         </article>
         <article class="service-card glass-card reveal-up" data-delay="0.3" data-tooltip="Dyqane online me konvertim të lartë">
           <div class="service-card__number">03</div>
           <div class="service-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="8" y="2" width="12" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="10" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/></svg></div>
-          <h3 class="service-card__title">E-Commerce</h3>
-          <p class="service-card__desc">Dyqane online me UX të optimizuar për konvertim, integrimin e pagesave dhe menaxhimin e inventarit në kohë reale.</p>
+          <h3 class="service-card__title" data-i18n="services.card3.title">E-Commerce</h3>
+          <p class="service-card__desc" data-i18n="services.card3.desc">Dyqane online me UX të optimizuar për konvertim, integrimin e pagesave dhe menaxhimin e inventarit në kohë reale.</p>
           <div class="service-card__tags"><span>Shop</span><span>Payments</span><span>Inventory</span></div>
           <div class="service-card__arrow">→</div>
         </article>
         <article class="service-card glass-card reveal-up" data-delay="0.4" data-tooltip="Aplikacione të instalueshme">
           <div class="service-card__number">04</div>
           <div class="service-card__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><path d="M16 4C16 4 12 10 12 16C12 22 16 28 16 28M16 4C16 4 20 10 20 16C20 22 16 28 16 28M4 16H28" stroke="currentColor" stroke-width="1.5"/></svg></div>
-          <h3 class="service-card__title">PWA & Aplikacione</h3>
-          <p class="service-card__desc">Aplikacione web progresive që funksionojnë offline, instalohen si app native dhe ofrojnë performance maksimale.</p>
+          <h3 class="service-card__title" data-i18n="services.card4.title">PWA & Aplikacione</h3>
+          <p class="service-card__desc" data-i18n="services.card4.desc">Aplikacione web progresive që funksionojnë offline, instalohen si app native dhe ofrojnë performance maksimale.</p>
           <div class="service-card__tags"><span>PWA</span><span>Offline</span><span>Mobile-first</span></div>
           <div class="service-card__arrow">→</div>
         </article>
@@ -446,10 +446,10 @@
   <section class="work" id="work">
     <div class="work__container">
       <div class="work__header">
-        <span class="section-label reveal-up">/ 02 — Projektet</span>
-        <h2 class="section-title reveal-up" data-delay="0.1">Punë e zgjedhur</h2>
+        <span class="section-label reveal-up" data-i18n="work.label">/ 02 — Projektet</span>
+        <h2 class="section-title reveal-up" data-delay="0.1" data-i18n="work.title2">Punë e zgjedhur</h2>
         <div class="work__filters reveal-up" data-delay="0.2" role="group" aria-label="Filtro projektet">
-          <button class="work__filter work__filter--active" data-filter="all">Të gjitha</button>
+          <button class="work__filter work__filter--active" data-filter="all" data-i18n="work.filterAll">Të gjitha</button>
           <button class="work__filter" data-filter="ecommerce">E-Commerce</button>
           <button class="work__filter" data-filter="saas">SaaS</button>
           <button class="work__filter" data-filter="web">Web Design</button>
@@ -459,31 +459,31 @@
       <div class="work__list">
         <article class="work-item reveal-up" data-delay="0.1" data-cursor="Shiko" data-category="ecommerce">
           <div class="work-item__number">01</div>
-          <div class="work-item__info"><h3 class="work-item__title">Priska Electronics</h3><p class="work-item__desc">Faqe dyqani profesionale dygjuhësh (SQ/EN) për elektronikë dhe pajisje shtëpiake.</p></div>
+          <div class="work-item__info"><h3 class="work-item__title">Priska Electronics</h3><p class="work-item__desc" data-i18n="work.item1.desc">Faqe dyqani profesionale dygjuhësh (SQ/EN) për elektronikë dhe pajisje shtëpiake.</p></div>
           <div class="work-item__meta"><span class="work-item__tag">E-Commerce</span><span class="work-item__tag">Bilingual</span></div>
           <div class="work-item__preview"><div class="work-item__preview-screen"><div class="work-item__preview-dots"><span></span><span></span><span></span></div><div class="work-item__preview-content work-item__preview-content--blue"></div></div></div>
-          <a href="https://priska-electronics.vercel.app" target="_blank" rel="noopener" class="work-item__link">Shiko <span>↗</span></a>
+          <a href="https://priska-electronics.vercel.app" target="_blank" rel="noopener" class="work-item__link" data-i18n="work.viewLink">Shiko <span>↗</span></a>
         </article>
         <article class="work-item reveal-up" data-delay="0.2" data-cursor="Shiko" data-category="web">
           <div class="work-item__number">02</div>
-          <div class="work-item__info"><h3 class="work-item__title">Mobileri Priska</h3><p class="work-item__desc">Faqe web me estetikë luksike, animacione scroll cinematike dhe arkitekturë BEM.</p></div>
+          <div class="work-item__info"><h3 class="work-item__title">Mobileri Priska</h3><p class="work-item__desc" data-i18n="work.item2.desc">Faqe web me estetikë luksike, animacione scroll cinematike dhe arkitekturë BEM.</p></div>
           <div class="work-item__meta"><span class="work-item__tag">Web Design</span><span class="work-item__tag">Luxury</span></div>
           <div class="work-item__preview"><div class="work-item__preview-screen"><div class="work-item__preview-dots"><span></span><span></span><span></span></div><div class="work-item__preview-content work-item__preview-content--dark"></div></div></div>
-          <a href="#" class="work-item__link">Shiko <span>↗</span></a>
+          <a href="#" class="work-item__link" data-i18n="work.viewLink">Shiko <span>↗</span></a>
         </article>
         <article class="work-item reveal-up" data-delay="0.3" data-cursor="Shiko" data-category="saas">
           <div class="work-item__number">03</div>
-          <div class="work-item__info"><h3 class="work-item__title">NutriTrack Platform</h3><p class="work-item__desc">Platformë full-stack për menaxhimin e pacientëve dietologjikë me autentifikim multi-rol.</p></div>
+          <div class="work-item__info"><h3 class="work-item__title">NutriTrack Platform</h3><p class="work-item__desc" data-i18n="work.item3.desc">Platformë full-stack për menaxhimin e pacientëve dietologjikë me autentifikim multi-rol.</p></div>
           <div class="work-item__meta"><span class="work-item__tag">SaaS</span><span class="work-item__tag">Next.js</span></div>
           <div class="work-item__preview"><div class="work-item__preview-screen"><div class="work-item__preview-dots"><span></span><span></span><span></span></div><div class="work-item__preview-content work-item__preview-content--green"></div></div></div>
-          <a href="#" class="work-item__link">Shiko <span>↗</span></a>
+          <a href="#" class="work-item__link" data-i18n="work.viewLink">Shiko <span>↗</span></a>
         </article>
         <article class="work-item reveal-up" data-delay="0.4" data-cursor="Shiko" data-category="travel">
           <div class="work-item__number">04</div>
-          <div class="work-item__info"><h3 class="work-item__title">AMAL Travel</h3><p class="work-item__desc">Agjenci udhëtimesh bilinguiste me AI chat, harta interactive Leaflet.js dhe dark/light mode.</p></div>
+          <div class="work-item__info"><h3 class="work-item__title">AMAL Travel</h3><p class="work-item__desc" data-i18n="work.item4.desc">Agjenci udhëtimesh bilinguiste me AI chat, harta interactive Leaflet.js dhe dark/light mode.</p></div>
           <div class="work-item__meta"><span class="work-item__tag">Travel</span><span class="work-item__tag">AI-Powered</span></div>
           <div class="work-item__preview"><div class="work-item__preview-screen"><div class="work-item__preview-dots"><span></span><span></span><span></span></div><div class="work-item__preview-content work-item__preview-content--amber"></div></div></div>
-          <a href="#" class="work-item__link">Shiko <span>↗</span></a>
+          <a href="#" class="work-item__link" data-i18n="work.viewLink">Shiko <span>↗</span></a>
         </article>
       </div>
     </div>
@@ -494,35 +494,35 @@
   <section class="case-study" id="case-study" aria-labelledby="case-title">
     <div class="case-study__container">
       <div class="case-study__header">
-        <span class="section-label reveal-up">/ Case Study</span>
-        <h2 class="section-title reveal-up" data-delay="0.1" id="case-title">Priska Electronics — Nga zero tek live</h2>
+        <span class="section-label reveal-up" data-i18n="case.label">/ Case Study</span>
+        <h2 class="section-title reveal-up" data-delay="0.1" id="case-title" data-i18n="case.title">Priska Electronics — Nga zero tek live</h2>
       </div>
       <div class="case-study__grid">
         <div class="case-study__left reveal-up" data-delay="0.1">
           <div class="case-study__problem glass-card">
-            <span class="case-study__label case-study__label--problem">Sfida</span>
-            <p>Kompania kishte vetëm një numër WhatsApp. Pa faqe web, pa prezencë online, dhe klientët nuk e gjenin online fare.</p>
+            <span class="case-study__label case-study__label--problem" data-i18n="case.problemLabel">Sfida</span>
+            <p data-i18n="case.problemText">Kompania kishte vetëm një numër WhatsApp. Pa faqe web, pa prezencë online, dhe klientët nuk e gjenin online fare.</p>
             <div class="case-study__metrics-before">
-              <div class="case-study__metric"><span>0</span><small>Vizitorë/muaj</small></div>
-              <div class="case-study__metric"><span>0%</span><small>Online sales</small></div>
-              <div class="case-study__metric"><span>—</span><small>Google rank</small></div>
+              <div class="case-study__metric"><span>0</span><small data-i18n="case.metric1">Vizitorë/muaj</small></div>
+              <div class="case-study__metric"><span>0%</span><small data-i18n="case.metric2">Online sales</small></div>
+              <div class="case-study__metric"><span>—</span><small data-i18n="case.metric3">Google rank</small></div>
             </div>
           </div>
         </div>
         <div class="case-study__arrow reveal-up" data-delay="0.2" aria-hidden="true">→</div>
         <div class="case-study__right reveal-up" data-delay="0.3">
           <div class="case-study__solution glass-card">
-            <span class="case-study__label case-study__label--solution">Rezultati — 30 ditë</span>
-            <p>Faqe dygjuhëshe me katalog produktesh, filtra dhe integrim WhatsApp. Mobile-first, PWA, SEO bazik.</p>
+            <span class="case-study__label case-study__label--solution" data-i18n="case.solutionLabel">Rezultati — 30 ditë</span>
+            <p data-i18n="case.solutionText">Faqe dygjuhëshe me katalog produktesh, filtra dhe integrim WhatsApp. Mobile-first, PWA, SEO bazik.</p>
             <div class="case-study__metrics-after">
               <div class="case-study__metric case-study__metric--accent">
-                <span class="odometer" data-count="1240">0</span><small>Vizitorë/muaj</small>
+                <span class="odometer" data-count="1240">0</span><small data-i18n="case.metric4">Vizitorë/muaj</small>
               </div>
               <div class="case-study__metric case-study__metric--accent">
-                <span>+340%</span><small>Kërkesa produktesh</small>
+                <span>+340%</span><small data-i18n="case.metric5">Kërkesa produktesh</small>
               </div>
               <div class="case-study__metric case-study__metric--accent">
-                <span>Top 3</span><small>Google "elektronikë durrës"</small>
+                <span>Top 3</span><small data-i18n="case.metric6">Google "elektronikë durrës"</small>
               </div>
             </div>
           </div>
@@ -541,7 +541,7 @@
               <div class="ba-slider__mock-card"></div>
             </div>
           </div>
-          <span class="ba-slider__label ba-slider__label--before">Para</span>
+          <span class="ba-slider__label ba-slider__label--before" data-i18n="case.before">Para</span>
         </div>
         <div class="ba-slider__after">
           <div class="ba-slider__mock">
@@ -553,20 +553,20 @@
               <div class="ba-slider__mock-card" style="border-color:rgba(201,245,59,.2)"></div>
             </div>
           </div>
-          <span class="ba-slider__label ba-slider__label--after">Pas</span>
+          <span class="ba-slider__label ba-slider__label--after" data-i18n="case.after">Pas</span>
         </div>
         <div class="ba-slider__handle" aria-hidden="true">
           <div class="ba-slider__handle-circle">⟺</div>
         </div>
       </div>
       <div class="case-study__process reveal-up" data-delay="0.2">
-        <div class="case-study__step"><span class="case-study__step-num">1</span><div><strong>Discovery</strong><p>3 ditë — Analiza e tregut</p></div></div>
+        <div class="case-study__step"><span class="case-study__step-num">1</span><div><strong data-i18n="case.step1">Discovery</strong><p data-i18n="case.step1d">3 ditë — Analiza e tregut</p></div></div>
         <div class="case-study__step-line"></div>
-        <div class="case-study__step"><span class="case-study__step-num">2</span><div><strong>Design</strong><p>5 ditë — Wireframes, prototip</p></div></div>
+        <div class="case-study__step"><span class="case-study__step-num">2</span><div><strong data-i18n="case.step2">Design</strong><p data-i18n="case.step2d">5 ditë — Wireframes, prototip</p></div></div>
         <div class="case-study__step-line"></div>
-        <div class="case-study__step"><span class="case-study__step-num">3</span><div><strong>Dev</strong><p>8 ditë — Kod i pastër, PWA</p></div></div>
+        <div class="case-study__step"><span class="case-study__step-num">3</span><div><strong data-i18n="case.step3">Dev</strong><p data-i18n="case.step3d">8 ditë — Kod i pastër, PWA</p></div></div>
         <div class="case-study__step-line"></div>
-        <div class="case-study__step"><span class="case-study__step-num">4</span><div><strong>Launch</strong><p>2 ditë — Deploy, training</p></div></div>
+        <div class="case-study__step"><span class="case-study__step-num">4</span><div><strong data-i18n="case.step4">Launch</strong><p data-i18n="case.step4d">2 ditë — Deploy, training</p></div></div>
       </div>
     </div>
   </section>
@@ -574,13 +574,13 @@
   <section class="about" id="about">
     <div class="about__container">
       <div class="about__left">
-        <span class="section-label reveal-up">/ 03 — Rreth nesh</span>
-        <h2 class="section-title reveal-up" data-delay="0.1">Studio e ndërtuar mbi <em>kualitet</em></h2>
-        <p class="about__text reveal-up" data-delay="0.2">Ether Studio është një studio e specializuar web që kombinon dizajnin e rafinuar me inxhinierinë e pastër. Ndërtojmë produkte dixhitale që funksionojnë, duken mirë dhe e bëjnë biznesin tuaj të rritet.</p>
+        <span class="section-label reveal-up" data-i18n="about.label">/ 03 — Rreth nesh</span>
+        <h2 class="section-title reveal-up" data-delay="0.1"><span data-i18n="about.titlePre">Studio e ndërtuar mbi</span> <em data-i18n="about.titleEm">kualitet</em></h2>
+        <p class="about__text reveal-up" data-delay="0.2" data-i18n="about.text">Ether Studio është një studio e specializuar web që kombinon dizajnin e rafinuar me inxhinierinë e pastër. Ndërtojmë produkte dixhitale që funksionojnë, duken mirë dhe e bëjnë biznesin tuaj të rritet.</p>
         <div class="about__values reveal-up" data-delay="0.3">
-          <div class="about__value"><span class="about__value-icon">◈</span><div><strong>Cilësi pa kompromis</strong><p>Kodi i pastër, i dokumentuar dhe i testuar.</p></div></div>
-          <div class="about__value"><span class="about__value-icon">◈</span><div><strong>Transparencë totale</strong><p>Ju dini çdo hap të procesit, gjithmonë.</p></div></div>
-          <div class="about__value"><span class="about__value-icon">◈</span><div><strong>Afate të respektuara</strong><p>Ne dorëzojmë në kohë — çdo herë.</p></div></div>
+          <div class="about__value"><span class="about__value-icon">◈</span><div><strong data-i18n="about.val1t">Cilësi pa kompromis</strong><p data-i18n="about.val1d">Kodi i pastër, i dokumentuar dhe i testuar.</p></div></div>
+          <div class="about__value"><span class="about__value-icon">◈</span><div><strong data-i18n="about.val2t">Transparencë totale</strong><p data-i18n="about.val2d">Ju dini çdo hap të procesit, gjithmonë.</p></div></div>
+          <div class="about__value"><span class="about__value-icon">◈</span><div><strong data-i18n="about.val3t">Afate të respektuara</strong><p data-i18n="about.val3d">Ne dorëzojmë në kohë — çdo herë.</p></div></div>
         </div>
       </div>
       <div class="about__right reveal-up" data-delay="0.3">
@@ -588,12 +588,12 @@
           <div class="about__card-inner">
             <div class="about__avatar"><svg viewBox="0 0 100 100" fill="none" width="48" height="48"><circle cx="50" cy="38" r="20" stroke="#c9f53b" stroke-width="2"/><path d="M10 90c0-22.091 17.909-40 40-40s40 17.909 40 40" stroke="#c9f53b" stroke-width="2" stroke-linecap="round"/></svg></div>
             <h3 class="about__name">Ether Studio</h3>
-            <p class="about__role">Web & Systems Studio — Shqipëri</p>
+            <p class="about__role" data-i18n="about.role">Web & Systems Studio — Shqipëri</p>
             <div class="about__badges"><span>Next.js</span><span>React</span><span>Supabase</span><span>Vercel</span></div>
             <div class="about__card-stats">
-              <div><strong class="odometer" data-count="47">0</strong><span>Projekte</span></div>
-              <div><strong class="odometer" data-count="6">0</strong><span>Vite</span></div>
-              <div><strong class="odometer" data-count="12">0</strong><span>Aktiv</span></div>
+              <div><strong class="odometer" data-count="47">0</strong><span data-i18n="about.statProjects">Projekte</span></div>
+              <div><strong class="odometer" data-count="6">0</strong><span data-i18n="about.statYears">Vite</span></div>
+              <div><strong class="odometer" data-count="12">0</strong><span data-i18n="about.statActive">Aktiv</span></div>
             </div>
           </div>
           <div class="about__card-glow"></div>
@@ -604,39 +604,39 @@
     <!-- TIMELINE -->
     <div class="timeline reveal-up" data-delay="0.2">
       <div class="timeline__header">
-        <span class="section-label">/ Historia jonë</span>
+        <span class="section-label" data-i18n="timeline.label">/ Historia jonë</span>
       </div>
       <div class="timeline__track">
         <div class="timeline__item">
           <div class="timeline__dot"></div>
           <div class="timeline__content">
             <span class="timeline__year">2019</span>
-            <h4>Fillimi</h4>
-            <p>Projektet e para — faqe të vogla për biznese lokale.</p>
+            <h4 data-i18n="timeline.t1">Fillimi</h4>
+            <p data-i18n="timeline.d1">Projektet e para — faqe të vogla për biznese lokale.</p>
           </div>
         </div>
         <div class="timeline__item">
           <div class="timeline__dot"></div>
           <div class="timeline__content">
             <span class="timeline__year">2021</span>
-            <h4>Zgjerimi</h4>
-            <p>Kalimi tek React dhe Next.js. Sisteme të plota me backend.</p>
+            <h4 data-i18n="timeline.t2">Zgjerimi</h4>
+            <p data-i18n="timeline.d2">Kalimi tek React dhe Next.js. Sisteme të plota me backend.</p>
           </div>
         </div>
         <div class="timeline__item">
           <div class="timeline__dot"></div>
           <div class="timeline__content">
             <span class="timeline__year">2023</span>
-            <h4>SaaS & Platforma</h4>
-            <p>Platforma komplekse me autentifikim, role dhe API integration.</p>
+            <h4 data-i18n="timeline.t3">SaaS & Platforma</h4>
+            <p data-i18n="timeline.d3">Platforma komplekse me autentifikim, role dhe API integration.</p>
           </div>
         </div>
         <div class="timeline__item timeline__item--active">
           <div class="timeline__dot"></div>
           <div class="timeline__content">
             <span class="timeline__year">2025</span>
-            <h4>Studio e plotë</h4>
-            <p>Ether Studio — web, sisteme dhe AI-powered produkte dixhitale.</p>
+            <h4 data-i18n="timeline.t4">Studio e plotë</h4>
+            <p data-i18n="timeline.d4">Ether Studio — web, sisteme dhe AI-powered produkte dixhitale.</p>
           </div>
         </div>
       </div>
@@ -647,9 +647,9 @@
   <!-- STACK SHOWCASE -->
   <section class="stack" id="stack" aria-labelledby="stack-title">
     <div class="stack__container">
-      <span class="section-label reveal-up">/ Teknologjitë</span>
-      <h2 class="section-title reveal-up" data-delay="0.1" id="stack-title">Stack-u ynë</h2>
-      <p class="stack__sub reveal-up" data-delay="0.15">Klikoni një teknologji për të parë çfarë kemi ndërtuar me të.</p>
+      <span class="section-label reveal-up" data-i18n="stack.label">/ Teknologjitë</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" id="stack-title" data-i18n="stack.title">Stack-u ynë</h2>
+      <p class="stack__sub reveal-up" data-delay="0.15" data-i18n="stack.sub">Klikoni një teknologji për të parë çfarë kemi ndërtuar me të.</p>
       <div class="stack__grid reveal-up" data-delay="0.2">
         <button class="stack__item stack__item--active" data-tech="html" data-tooltip="Markup semantik" aria-pressed="true">HTML5</button>
         <button class="stack__item" data-tech="css" data-tooltip="BEM, animacione" aria-pressed="false">CSS3 / BEM</button>
@@ -666,7 +666,7 @@
       </div>
       <div class="stack__preview glass-card reveal-up" data-delay="0.3" id="stackPreview" aria-live="polite">
         <div class="stack__preview-inner" id="stackPreviewInner">
-          <span class="stack__preview-label">Projekte me HTML5</span>
+          <span class="stack__preview-label" id="stackPreviewLabel" data-i18n-prefix="stack.previewPrefix">Projekte me HTML5</span>
           <div class="stack__preview-items"><span>Priska Electronics</span><span>Mobileri Priska</span><span>Ether Studio</span><span>AMAL Travel</span></div>
         </div>
       </div>
@@ -676,13 +676,13 @@
   <!-- AWARDS & RECOGNITION -->
   <section class="awards" id="awards" aria-labelledby="awards-title">
     <div class="awards__container">
-      <span class="section-label reveal-up">/ Njohje & Partneritete</span>
-      <h2 class="section-title reveal-up" data-delay="0.1" id="awards-title">Çfarë kemi arritur</h2>
+      <span class="section-label reveal-up" data-i18n="awards.label">/ Njohje & Partneritete</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" id="awards-title" data-i18n="awards.title">Çfarë kemi arritur</h2>
       <div class="awards__grid">
-        <div class="award-card reveal-stagger" data-delay="0.1"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="award-card__year">2024</span><h3 class="award-card__title">Best Web Studio AL</h3><p class="award-card__org">StartupAL Awards</p></div>
-        <div class="award-card reveal-stagger" data-delay="0.2"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="award-card__year">2024</span><h3 class="award-card__title">Fastest Delivery</h3><p class="award-card__org">Client Choice Award</p></div>
-        <div class="award-card reveal-stagger" data-delay="0.3"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span class="award-card__year">2023</span><h3 class="award-card__title">Top Rated Developer</h3><p class="award-card__org">Albanian Freelancers</p></div>
-        <div class="award-card reveal-stagger" data-delay="0.4"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3a13 13 0 010 18M12 3a13 13 0 000 18" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="award-card__year">2023</span><h3 class="award-card__title">Balkans Tech Rising</h3><p class="award-card__org">Tech Balkans Magazine</p></div>
+        <div class="award-card reveal-stagger" data-delay="0.1"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="award-card__year">2024</span><h3 class="award-card__title">Best Web Studio AL</h3><p class="award-card__org" data-i18n="awards.org1">StartupAL Awards</p></div>
+        <div class="award-card reveal-stagger" data-delay="0.2"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="award-card__year">2024</span><h3 class="award-card__title">Fastest Delivery</h3><p class="award-card__org" data-i18n="awards.org2">Client Choice Award</p></div>
+        <div class="award-card reveal-stagger" data-delay="0.3"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span class="award-card__year">2023</span><h3 class="award-card__title">Top Rated Developer</h3><p class="award-card__org" data-i18n="awards.org3">Albanian Freelancers</p></div>
+        <div class="award-card reveal-stagger" data-delay="0.4"><span class="award-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3a13 13 0 010 18M12 3a13 13 0 000 18" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="award-card__year">2023</span><h3 class="award-card__title">Balkans Tech Rising</h3><p class="award-card__org" data-i18n="awards.org4">Tech Balkans Magazine</p></div>
       </div>
     </div>
   </section>
@@ -690,15 +690,15 @@
   <!-- OPEN SOURCE -->
   <section class="opensource" aria-labelledby="os-title">
     <div class="opensource__container">
-      <span class="section-label reveal-up">/ Open Source</span>
-      <h2 class="section-title reveal-up" data-delay="0.1" id="os-title">Kontribute falas</h2>
+      <span class="section-label reveal-up" data-i18n="os.label">/ Open Source</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" id="os-title" data-i18n="os.title">Kontribute falas</h2>
       <div class="opensource__grid">
         <div class="repo-card reveal-stagger" data-delay="0.1">
           <div class="repo-card__header">
             <span class="repo-card__name">xing-score-pwa</span>
             <div class="repo-card__stars"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>24</div>
           </div>
-          <p class="repo-card__desc">PWA për gjurmimin e rezultateve të lojës Xing. Mobile-first, offline support, iOS optimized.</p>
+          <p class="repo-card__desc" data-i18n="os.desc1">PWA për gjurmimin e rezultateve të lojës Xing. Mobile-first, offline support, iOS optimized.</p>
           <div class="repo-card__footer">
             <div class="repo-card__lang"><div class="repo-card__lang-dot" style="background:#f7df1e"></div>JavaScript</div>
             <a href="https://github.com/luka1207/xing" target="_blank" rel="noopener" class="repo-card__link">GitHub ↗</a>
@@ -709,7 +709,7 @@
             <span class="repo-card__name">priska-electronics</span>
             <div class="repo-card__stars"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>18</div>
           </div>
-          <p class="repo-card__desc">E-Commerce bilinguale SQ/EN me katalog produktesh, filtra dhe integrim WhatsApp.</p>
+          <p class="repo-card__desc" data-i18n="os.desc2">E-Commerce bilinguale SQ/EN me katalog produktesh, filtra dhe integrim WhatsApp.</p>
           <div class="repo-card__footer">
             <div class="repo-card__lang"><div class="repo-card__lang-dot" style="background:#e34c26"></div>HTML/CSS/JS</div>
             <a href="https://github.com/luka1207/priska-electronics" target="_blank" rel="noopener" class="repo-card__link">GitHub ↗</a>
@@ -720,7 +720,7 @@
             <span class="repo-card__name">ether-studio-template</span>
             <div class="repo-card__stars"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>41</div>
           </div>
-          <p class="repo-card__desc">Template falas për agency/studio sites. Dark luxury, BEM, animacione, PWA-ready.</p>
+          <p class="repo-card__desc" data-i18n="os.desc3">Template falas për agency/studio sites. Dark luxury, BEM, animacione, PWA-ready.</p>
           <div class="repo-card__footer">
             <div class="repo-card__lang"><div class="repo-card__lang-dot" style="background:#f7df1e"></div>JavaScript</div>
             <a href="#" class="repo-card__link">GitHub ↗</a>
@@ -732,47 +732,47 @@
   <!-- COMPARATOR -->
   <section class="comparator">
     <div class="comparator__container">
-      <span class="section-label reveal-up">/ Pse Ether?</span>
-      <h2 class="section-title reveal-up" data-delay="0.1">Ether vs të tjerët</h2>
+      <span class="section-label reveal-up" data-i18n="comp.label">/ Pse Ether?</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" data-i18n="comp.title">Ether vs të tjerët</h2>
       <div class="comparator__table reveal-up" data-delay="0.2">
         <div class="comparator__head">
           <div class="comparator__cell comparator__cell--feature"></div>
           <div class="comparator__cell comparator__cell--us">Ether Studio</div>
           <div class="comparator__cell">Freelancer</div>
-          <div class="comparator__cell">Agjenci e madhe</div>
+          <div class="comparator__cell" data-i18n="comp.bigAgency">Agjenci e madhe</div>
         </div>
         <div class="comparator__row">
-          <div class="comparator__cell comparator__cell--feature">Çmim transparent</div>
+          <div class="comparator__cell comparator__cell--feature" data-i18n="comp.row1">Çmim transparent</div>
           <div class="comparator__cell comparator__cell--us"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--maybe">~</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--no">✗</span></div>
         </div>
         <div class="comparator__row">
-          <div class="comparator__cell comparator__cell--feature">Kod i pastër & dokumentuar</div>
+          <div class="comparator__cell comparator__cell--feature" data-i18n="comp.row2">Kod i pastër & dokumentuar</div>
           <div class="comparator__cell comparator__cell--us"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--maybe">~</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--yes">✓</span></div>
         </div>
         <div class="comparator__row">
-          <div class="comparator__cell comparator__cell--feature">Komunikim i drejtpërdrejtë</div>
+          <div class="comparator__cell comparator__cell--feature" data-i18n="comp.row3">Komunikim i drejtpërdrejtë</div>
           <div class="comparator__cell comparator__cell--us"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--no">✗</span></div>
         </div>
         <div class="comparator__row">
-          <div class="comparator__cell comparator__cell--feature">Support pas lansimit</div>
+          <div class="comparator__cell comparator__cell--feature" data-i18n="comp.row4">Support pas lansimit</div>
           <div class="comparator__cell comparator__cell--us"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--no">✗</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--yes">✓</span></div>
         </div>
         <div class="comparator__row">
-          <div class="comparator__cell comparator__cell--feature">Afate të garantuara</div>
+          <div class="comparator__cell comparator__cell--feature" data-i18n="comp.row5">Afate të garantuara</div>
           <div class="comparator__cell comparator__cell--us"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--maybe">~</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--no">✗</span></div>
         </div>
         <div class="comparator__row">
-          <div class="comparator__cell comparator__cell--feature">Çmim i arsyeshëm</div>
+          <div class="comparator__cell comparator__cell--feature" data-i18n="comp.row6">Çmim i arsyeshëm</div>
           <div class="comparator__cell comparator__cell--us"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--yes">✓</span></div>
           <div class="comparator__cell"><span class="comparator__icon comparator__icon--no">✗</span></div>
@@ -784,13 +784,13 @@
   <!-- TESTIMONIALS -->
   <section class="testimonials" id="testimonials">
     <div class="testimonials__container">
-      <span class="section-label reveal-up">/ Klientët flasin</span>
-      <h2 class="section-title reveal-up" data-delay="0.1">Çfarë thonë ata</h2>
+      <span class="section-label reveal-up" data-i18n="testim.label">/ Klientët flasin</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" data-i18n="testim.title">Çfarë thonë ata</h2>
       <div class="testimonials__slider">
         <div class="testimonials__track" id="testimonialsTrack">
-          <div class="testimonial-card glass-card"><div class="testimonial-card__stars">★★★★★</div><p class="testimonial-card__text">"Ether Studio transformoi idenë tonë në një faqe web që tejkalon çdo pritshmëri. Profesionalizëm i rrallë dhe rezultat i jashtëzakonshëm."</p><div class="testimonial-card__author"><div class="testimonial-card__avatar">MK</div><div><span class="testimonial-card__name">Mira Koci</span><span class="testimonial-card__role">CEO, TechStart Albania</span></div></div></div>
-          <div class="testimonial-card glass-card"><div class="testimonial-card__stars">★★★★★</div><p class="testimonial-card__text">"Platforma që ndërtuan na kurseu mbi 20 orë pune në javë. Sistemi është intuitiv, i shpejtë dhe funksionon pa problem 24/7."</p><div class="testimonial-card__author"><div class="testimonial-card__avatar">AB</div><div><span class="testimonial-card__name">Arjan Beja</span><span class="testimonial-card__role">Drejtor, LogistikAL</span></div></div></div>
-          <div class="testimonial-card glass-card"><div class="testimonial-card__stars">★★★★★</div><p class="testimonial-card__text">"Dyqani ynë online u lansua në kohë, nën buxhet dhe shitjet online u rritën 340% në muajin e parë."</p><div class="testimonial-card__author"><div class="testimonial-card__avatar">EH</div><div><span class="testimonial-card__name">Erinda Hoxha</span><span class="testimonial-card__role">Pronare, BoutiqueAL</span></div></div></div>
+          <div class="testimonial-card glass-card"><div class="testimonial-card__stars">★★★★★</div><p class="testimonial-card__text" data-i18n="testim.text1">"Ether Studio transformoi idenë tonë në një faqe web që tejkalon çdo pritshmëri. Profesionalizëm i rrallë dhe rezultat i jashtëzakonshëm."</p><div class="testimonial-card__author"><div class="testimonial-card__avatar">MK</div><div><span class="testimonial-card__name">Mira Koci</span><span class="testimonial-card__role" data-i18n="testim.role1">CEO, TechStart Albania</span></div></div></div>
+          <div class="testimonial-card glass-card"><div class="testimonial-card__stars">★★★★★</div><p class="testimonial-card__text" data-i18n="testim.text2">"Platforma që ndërtuan na kurseu mbi 20 orë pune në javë. Sistemi është intuitiv, i shpejtë dhe funksionon pa problem 24/7."</p><div class="testimonial-card__author"><div class="testimonial-card__avatar">AB</div><div><span class="testimonial-card__name">Arjan Beja</span><span class="testimonial-card__role" data-i18n="testim.role2">Drejtor, LogistikAL</span></div></div></div>
+          <div class="testimonial-card glass-card"><div class="testimonial-card__stars">★★★★★</div><p class="testimonial-card__text" data-i18n="testim.text3">"Dyqani ynë online u lansua në kohë, nën buxhet dhe shitjet online u rritën 340% në muajin e parë."</p><div class="testimonial-card__author"><div class="testimonial-card__avatar">EH</div><div><span class="testimonial-card__name">Erinda Hoxha</span><span class="testimonial-card__role" data-i18n="testim.role3">Pronare, BoutiqueAL</span></div></div></div>
         </div>
         <div class="testimonials__nav">
           <button class="testimonials__btn btn--magnetic" id="testimPrev">←</button>
@@ -805,71 +805,71 @@
   <section class="pricing" id="pricing">
     <div class="pricing__container">
       <div class="pricing__header">
-        <span class="section-label reveal-up">/ 04 — Çmimet</span>
-        <h2 class="section-title reveal-up" data-delay="0.1">Paketa transparente</h2>
-        <p class="pricing__sub reveal-up" data-delay="0.2">Pa tarifa të fshehura. Çmime të drejta për punë cilësore.</p>
+        <span class="section-label reveal-up" data-i18n="pricing.label">/ 04 — Çmimet</span>
+        <h2 class="section-title reveal-up" data-delay="0.1" data-i18n="pricing.title">Paketa transparente</h2>
+        <p class="pricing__sub reveal-up" data-delay="0.2" data-i18n="pricing.sub">Pa tarifa të fshehura. Çmime të drejta për punë cilësore.</p>
       </div>
       <div class="pricing__grid">
         <div class="pricing-card reveal-up" data-delay="0.1" data-tilt>
           <div class="pricing-card__badge">Starter</div>
           <div class="pricing-card__price"><span class="pricing-card__currency">€</span><span class="pricing-card__amount odometer" data-count="149">0</span></div>
-          <p class="pricing-card__desc">Për biznese të reja dhe profesionistë që duan prezencë online të shpejtë.</p>
+          <p class="pricing-card__desc" data-i18n="pricing.p1desc">Për biznese të reja dhe profesionistë që duan prezencë online të shpejtë.</p>
           <ul class="pricing-card__features">
-            <li><span class="pricing-card__check">✓</span>Faqe 1–5 seksione</li>
-            <li><span class="pricing-card__check">✓</span>Design responsive</li>
-            <li><span class="pricing-card__check">✓</span>SEO bazik</li>
-            <li><span class="pricing-card__check">✓</span>Formular kontakti</li>
-            <li><span class="pricing-card__check">✓</span>Deploy në Vercel</li>
-            <li class="pricing-card__feature--muted"><span>✗</span>CMS / Panel admin</li>
-            <li class="pricing-card__feature--muted"><span>✗</span>E-Commerce</li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f1">Faqe 1–5 seksione</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f2">Design responsive</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f3">SEO bazik</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f4">Formular kontakti</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f5">Deploy në Vercel</span></li>
+            <li class="pricing-card__feature--muted"><span>✗</span><span data-i18n="pricing.f6">CMS / Panel admin</span></li>
+            <li class="pricing-card__feature--muted"><span>✗</span><span data-i18n="pricing.f7">E-Commerce</span></li>
           </ul>
-          <a href="#contact" class="btn btn--ghost pricing-card__btn btn--ripple btn--magnetic">Fillo tani</a>
+          <a href="#contact" class="btn btn--ghost pricing-card__btn btn--ripple btn--magnetic" data-i18n="pricing.startBtn">Fillo tani</a>
         </div>
         <div class="pricing-card reveal-up" data-delay="0.15" data-tilt>
           <div class="pricing-card__badge">Standard</div>
           <div class="pricing-card__price"><span class="pricing-card__currency">€</span><span class="pricing-card__amount odometer" data-count="249">0</span></div>
-          <p class="pricing-card__desc">Për biznese me nevoja mesatare — faqe e plotë pa CMS, gati për t'u rritur.</p>
+          <p class="pricing-card__desc" data-i18n="pricing.p2desc">Për biznese me nevoja mesatare — faqe e plotë pa CMS, gati për t'u rritur.</p>
           <ul class="pricing-card__features">
-            <li><span class="pricing-card__check">✓</span>Faqe korporatë e plotë</li>
-            <li><span class="pricing-card__check">✓</span>SEO i avancuar</li>
-            <li><span class="pricing-card__check">✓</span>Animacione bazike</li>
-            <li><span class="pricing-card__check">✓</span>Bilinguale SQ/EN</li>
-            <li><span class="pricing-card__check">✓</span>Deploy + domain setup</li>
-            <li class="pricing-card__feature--muted"><span>✗</span>CMS / Panel admin</li>
-            <li class="pricing-card__feature--muted"><span>✗</span>PWA support</li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f8">Faqe korporatë e plotë</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f3">SEO i avancuar</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f9">Animacione bazike</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f10">Bilinguale SQ/EN</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f11">Deploy + domain setup</span></li>
+            <li class="pricing-card__feature--muted"><span>✗</span><span data-i18n="pricing.f6">CMS / Panel admin</span></li>
+            <li class="pricing-card__feature--muted"><span>✗</span><span data-i18n="pricing.f12">PWA support</span></li>
           </ul>
-          <a href="#contact" class="btn btn--ghost pricing-card__btn btn--ripple btn--magnetic">Fillo tani</a>
+          <a href="#contact" class="btn btn--ghost pricing-card__btn btn--ripple btn--magnetic" data-i18n="pricing.startBtn">Fillo tani</a>
         </div>
         <div class="pricing-card pricing-card--featured gradient-border reveal-up" data-delay="0.2" data-tilt>
-          <div class="pricing-card__popular">Më i zgjedhuri</div>
+          <div class="pricing-card__popular" data-i18n="pricing.popular">Më i zgjedhuri</div>
           <div class="pricing-card__badge">Professional</div>
           <div class="pricing-card__price"><span class="pricing-card__currency">€</span><span class="pricing-card__amount odometer" data-count="449">0</span></div>
-          <p class="pricing-card__desc">Për biznese serioze që duan faqe të plotë me funksionalitete të avancuara.</p>
+          <p class="pricing-card__desc" data-i18n="pricing.p3desc">Për biznese serioze që duan faqe të plotë me funksionalitete të avancuara.</p>
           <ul class="pricing-card__features">
-            <li><span class="pricing-card__check">✓</span>Faqe e plotë multi-seksion</li>
-            <li><span class="pricing-card__check">✓</span>CMS / Panel admin</li>
-            <li><span class="pricing-card__check">✓</span>SEO i avancuar</li>
-            <li><span class="pricing-card__check">✓</span>Animacione & interaktivitet</li>
-            <li><span class="pricing-card__check">✓</span>Bilinguale SQ/EN</li>
-            <li><span class="pricing-card__check">✓</span>PWA support</li>
-            <li><span class="pricing-card__check">✓</span>1 muaj support</li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f13">Faqe e plotë multi-seksion</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f6b">CMS / Panel admin</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f3">SEO i avancuar</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f14">Animacione & interaktivitet</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f10">Bilinguale SQ/EN</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f12b">PWA support</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f15">1 muaj support</span></li>
           </ul>
-          <a href="#contact" class="btn btn--primary pricing-card__btn btn--ripple btn--magnetic">Fillo tani</a>
+          <a href="#contact" class="btn btn--primary pricing-card__btn btn--ripple btn--magnetic" data-i18n="pricing.startBtn">Fillo tani</a>
         </div>
         <div class="pricing-card reveal-up" data-delay="0.3" data-tilt>
           <div class="pricing-card__badge">Enterprise</div>
-          <div class="pricing-card__price"><span class="pricing-card__price-prefix">nga</span><span class="pricing-card__currency">€</span><span class="pricing-card__amount odometer" data-count="999">0</span></div>
-          <p class="pricing-card__desc">Platforma komplekse, sisteme me bazë të dhënash dhe zgjidhje të personalizuara.</p>
+          <div class="pricing-card__price"><span class="pricing-card__price-prefix" data-i18n="pricing.from">nga</span><span class="pricing-card__currency">€</span><span class="pricing-card__amount odometer" data-count="999">0</span></div>
+          <p class="pricing-card__desc" data-i18n="pricing.p4desc">Platforma komplekse, sisteme me bazë të dhënash dhe zgjidhje të personalizuara.</p>
           <ul class="pricing-card__features">
-            <li><span class="pricing-card__check">✓</span>Gjithçka nga Professional</li>
-            <li><span class="pricing-card__check">✓</span>E-Commerce i plotë</li>
-            <li><span class="pricing-card__check">✓</span>Sisteme & SaaS</li>
-            <li><span class="pricing-card__check">✓</span>API Integration</li>
-            <li><span class="pricing-card__check">✓</span>3 muaj support</li>
-            <li><span class="pricing-card__check">✓</span>SLA i garantuar</li>
-            <li><span class="pricing-card__check">✓</span>Auth & Roles</li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f16">Gjithçka nga Professional</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f17">E-Commerce i plotë</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f18">Sisteme & SaaS</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f19">API Integration</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f20">3 muaj support</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f21">SLA i garantuar</span></li>
+            <li><span class="pricing-card__check">✓</span><span data-i18n="pricing.f22">Auth & Roles</span></li>
           </ul>
-          <a href="#contact" class="btn btn--ghost pricing-card__btn btn--ripple btn--magnetic">Na kontaktoni</a>
+          <a href="#contact" class="btn btn--ghost pricing-card__btn btn--ripple btn--magnetic" data-i18n="pricing.contactBtn">Na kontaktoni</a>
         </div>
       </div>
     </div>
@@ -878,56 +878,56 @@
   <!-- CALCULATOR -->
   <section class="calculator" id="calculator">
     <div class="calculator__container">
-      <span class="section-label reveal-up">/ Kalkulo</span>
-      <h2 class="section-title reveal-up" data-delay="0.1">Llogarit çmimin tuaj</h2>
-      <p class="calculator__sub reveal-up" data-delay="0.2">Zgjidhni opsionet dhe merrni një vlerësim të menjëhershëm.</p>
+      <span class="section-label reveal-up" data-i18n="calc.label">/ Kalkulo</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" data-i18n="calc.title">Llogarit çmimin tuaj</h2>
+      <p class="calculator__sub reveal-up" data-delay="0.2" data-i18n="calc.sub">Zgjidhni opsionet dhe merrni një vlerësim të menjëhershëm.</p>
       <div class="calc-widget reveal-up" data-delay="0.3">
         <div class="calc-widget__options">
           <div class="calc-group">
-            <label class="calc-group__label">Lloji i projektit</label>
+            <label class="calc-group__label" data-i18n="calc.groupType">Lloji i projektit</label>
             <div class="calc-group__buttons">
-              <button class="calc-btn calc-btn--active" data-group="type" data-value="150" data-label="Landing Page">Landing Page</button>
-              <button class="calc-btn" data-group="type" data-value="250" data-label="Faqe Korporatë">Faqe Korporatë</button>
-              <button class="calc-btn" data-group="type" data-value="550" data-label="E-Commerce">E-Commerce</button>
-              <button class="calc-btn" data-group="type" data-value="850" data-label="Platformë/SaaS">Platformë/SaaS</button>
+              <button class="calc-btn calc-btn--active" data-group="type" data-value="150" data-label="Landing Page" data-i18n="calc.opt1">Landing Page</button>
+              <button class="calc-btn" data-group="type" data-value="250" data-label="Faqe Korporatë" data-i18n="calc.opt2">Faqe Korporatë</button>
+              <button class="calc-btn" data-group="type" data-value="550" data-label="E-Commerce" data-i18n="calc.opt3">E-Commerce</button>
+              <button class="calc-btn" data-group="type" data-value="850" data-label="Platformë/SaaS" data-i18n="calc.opt4">Platformë/SaaS</button>
             </div>
           </div>
           <div class="calc-group">
-            <label class="calc-group__label">Design</label>
+            <label class="calc-group__label" data-i18n="calc.groupDesign">Design</label>
             <div class="calc-group__buttons">
-              <button class="calc-btn calc-btn--active" data-group="design" data-value="0" data-label="Template bazë">Template bazë</button>
-              <button class="calc-btn" data-group="design" data-value="80" data-label="Design custom">Design custom</button>
-              <button class="calc-btn" data-group="design" data-value="150" data-label="Design premium">Design premium</button>
+              <button class="calc-btn calc-btn--active" data-group="design" data-value="0" data-label="Template bazë" data-i18n="calc.opt5">Template bazë</button>
+              <button class="calc-btn" data-group="design" data-value="80" data-label="Design custom" data-i18n="calc.opt6">Design custom</button>
+              <button class="calc-btn" data-group="design" data-value="150" data-label="Design premium" data-i18n="calc.opt7">Design premium</button>
             </div>
           </div>
           <div class="calc-group">
-            <label class="calc-group__label">Funksionalitete shtesë</label>
+            <label class="calc-group__label" data-i18n="calc.groupExtras">Funksionalitete shtesë</label>
             <div class="calc-group__buttons">
-              <button class="calc-btn calc-toggle" data-group="extras" data-value="80" data-label="Bilinguale">Bilinguale +80€</button>
-              <button class="calc-btn calc-toggle" data-group="extras" data-value="120" data-label="CMS/Admin">CMS/Admin +120€</button>
-              <button class="calc-btn calc-toggle" data-group="extras" data-value="100" data-label="PWA">PWA +100€</button>
-              <button class="calc-btn calc-toggle" data-group="extras" data-value="100" data-label="SEO avancuar">SEO avancuar +100€</button>
+              <button class="calc-btn calc-toggle" data-group="extras" data-value="80" data-label="Bilinguale" data-i18n="calc.opt8">Bilinguale +80€</button>
+              <button class="calc-btn calc-toggle" data-group="extras" data-value="120" data-label="CMS/Admin" data-i18n="calc.opt9">CMS/Admin +120€</button>
+              <button class="calc-btn calc-toggle" data-group="extras" data-value="100" data-label="PWA" data-i18n="calc.opt10">PWA +100€</button>
+              <button class="calc-btn calc-toggle" data-group="extras" data-value="100" data-label="SEO avancuar" data-i18n="calc.opt11">SEO avancuar +100€</button>
             </div>
           </div>
           <div class="calc-group">
-            <label class="calc-group__label">Support pas lansimit</label>
+            <label class="calc-group__label" data-i18n="calc.groupSupport">Support pas lansimit</label>
             <div class="calc-group__buttons">
-              <button class="calc-btn calc-btn--active" data-group="support" data-value="0" data-label="Pa support">Pa support</button>
-              <button class="calc-btn" data-group="support" data-value="80" data-label="1 muaj">1 muaj +80€</button>
-              <button class="calc-btn" data-group="support" data-value="200" data-label="3 muaj">3 muaj +200€</button>
+              <button class="calc-btn calc-btn--active" data-group="support" data-value="0" data-label="Pa support" data-i18n="calc.opt12">Pa support</button>
+              <button class="calc-btn" data-group="support" data-value="80" data-label="1 muaj" data-i18n="calc.opt13">1 muaj +80€</button>
+              <button class="calc-btn" data-group="support" data-value="200" data-label="3 muaj" data-i18n="calc.opt14">3 muaj +200€</button>
             </div>
           </div>
         </div>
         <div class="calc-widget__result">
           <div class="calc-result">
-            <span class="calc-result__label">Vlerësim</span>
+            <span class="calc-result__label" data-i18n="calc.estimate">Vlerësim</span>
             <div class="calc-result__price">
               <span class="calc-result__currency">€</span>
               <span class="calc-result__amount" id="calcAmount">150</span>
             </div>
             <div class="calc-result__breakdown" id="calcBreakdown"></div>
-            <p class="calc-result__note">* Çmim fillestar. Çmimi final varet nga detajet e projektit.</p>
-            <a href="#contact" class="btn btn--primary btn--ripple btn--magnetic calc-result__cta">Merr ofertë të plotë</a>
+            <p class="calc-result__note" data-i18n="calc.note">* Çmim fillestar. Çmimi final varet nga detajet e projektit.</p>
+            <a href="#contact" class="btn btn--primary btn--ripple btn--magnetic calc-result__cta" data-i18n="calc.cta">Merr ofertë të plotë</a>
           </div>
         </div>
       </div>
@@ -941,24 +941,24 @@
       <path d="M0,100 Q360,50 720,150 T1440,100 L1440,600 L0,600 Z"/>
     </svg>
     <div class="process-v2__container">
-      <span class="section-label reveal-up">/ 05 — Procesi</span>
-      <h2 class="section-title reveal-up" data-delay="0.1" id="process-title">Si punojmë — klikoni çdo hap</h2>
+      <span class="section-label reveal-up" data-i18n="process.label">/ 05 — Procesi</span>
+      <h2 class="section-title reveal-up" data-delay="0.1" id="process-title" data-i18n="process.title">Si punojmë — klikoni çdo hap</h2>
       <div class="process-v2__steps">
         <div class="process-v2__step">
           <div class="process-v2__step-header">
             <span class="process-v2__step-num">01</span>
-            <span class="process-v2__step-title">Discovery & Strategji</span>
-            <span class="process-v2__step-duration">2–3 ditë</span>
+            <span class="process-v2__step-title" data-i18n="process.s1t">Discovery & Strategji</span>
+            <span class="process-v2__step-duration" data-i18n="process.s1dur">2–3 ditë</span>
             <span class="process-v2__step-icon" aria-hidden="true">+</span>
           </div>
           <div class="process-v2__step-body">
             <div class="process-v2__step-content">
-              <p class="process-v2__step-desc">Kuptojmë biznesin, audiencën dhe objektivat tuaja. Analizojmë konkurrentët dhe definojmë qartë scope-in, teknologjinë dhe timeline-in e projektit.</p>
+              <p class="process-v2__step-desc" data-i18n="process.s1d">Kuptojmë biznesin, audiencën dhe objektivat tuaja. Analizojmë konkurrentët dhe definojmë qartë scope-in, teknologjinë dhe timeline-in e projektit.</p>
               <div class="process-v2__step-deliverables">
                 <div class="process-v2__step-deliverable">Project brief</div>
                 <div class="process-v2__step-deliverable">Tech stack decision</div>
                 <div class="process-v2__step-deliverable">Timeline & milestones</div>
-                <div class="process-v2__step-deliverable">Kontratë e firmosur</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s1del4">Kontratë e firmosur</div>
               </div>
             </div>
           </div>
@@ -966,18 +966,18 @@
         <div class="process-v2__step">
           <div class="process-v2__step-header">
             <span class="process-v2__step-num">02</span>
-            <span class="process-v2__step-title">Design & Prototip</span>
-            <span class="process-v2__step-duration">3–5 ditë</span>
+            <span class="process-v2__step-title" data-i18n="process.s2t">Design & Prototip</span>
+            <span class="process-v2__step-duration" data-i18n="process.s2dur">3–5 ditë</span>
             <span class="process-v2__step-icon" aria-hidden="true">+</span>
           </div>
           <div class="process-v2__step-body">
             <div class="process-v2__step-content">
-              <p class="process-v2__step-desc">Wireframes të shpejta, pastaj dizajn i plotë në Figma. Çdo ekran i menduar para se të shkruhet edhe një linjë kod. Revision rounds derisa të jeni 100% të kënaqur.</p>
+              <p class="process-v2__step-desc" data-i18n="process.s2d">Wireframes të shpejta, pastaj dizajn i plotë në Figma. Çdo ekran i menduar para se të shkruhet edhe një linjë kod. Revision rounds derisa të jeni 100% të kënaqur.</p>
               <div class="process-v2__step-deliverables">
                 <div class="process-v2__step-deliverable">Wireframes</div>
                 <div class="process-v2__step-deliverable">High-fidelity mockups</div>
                 <div class="process-v2__step-deliverable">Design system</div>
-                <div class="process-v2__step-deliverable">Aprovim final dizajni</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s2del4">Aprovim final dizajni</div>
               </div>
             </div>
           </div>
@@ -985,17 +985,17 @@
         <div class="process-v2__step">
           <div class="process-v2__step-header">
             <span class="process-v2__step-num">03</span>
-            <span class="process-v2__step-title">Development</span>
-            <span class="process-v2__step-duration">5–14 ditë</span>
+            <span class="process-v2__step-title" data-i18n="process.s3t">Development</span>
+            <span class="process-v2__step-duration" data-i18n="process.s3dur">5–14 ditë</span>
             <span class="process-v2__step-icon" aria-hidden="true">+</span>
           </div>
           <div class="process-v2__step-body">
             <div class="process-v2__step-content">
-              <p class="process-v2__step-desc">Kod i pastër, i dokumentuar dhe i optimizuar. Ndërtim komponent pas komponenti me revision cycles të rregullta. Çdo ditë ju shohim progresin live.</p>
+              <p class="process-v2__step-desc" data-i18n="process.s3d">Kod i pastër, i dokumentuar dhe i optimizuar. Ndërtim komponent pas komponenti me revision cycles të rregullta. Çdo ditë ju shohim progresin live.</p>
               <div class="process-v2__step-deliverables">
-                <div class="process-v2__step-deliverable">Kod clean & dokumentuar</div>
-                <div class="process-v2__step-deliverable">GitHub repo privat</div>
-                <div class="process-v2__step-deliverable">Preview link live</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s3del1">Kod clean & dokumentuar</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s3del2">GitHub repo privat</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s3del3">Preview link live</div>
                 <div class="process-v2__step-deliverable">Daily updates</div>
               </div>
             </div>
@@ -1004,18 +1004,18 @@
         <div class="process-v2__step">
           <div class="process-v2__step-header">
             <span class="process-v2__step-num">04</span>
-            <span class="process-v2__step-title">Launch & Handoff</span>
-            <span class="process-v2__step-duration">1–2 ditë</span>
+            <span class="process-v2__step-title" data-i18n="process.s4t">Launch & Handoff</span>
+            <span class="process-v2__step-duration" data-i18n="process.s4dur">1–2 ditë</span>
             <span class="process-v2__step-icon" aria-hidden="true">+</span>
           </div>
           <div class="process-v2__step-body">
             <div class="process-v2__step-content">
-              <p class="process-v2__step-desc">Testim cross-browser dhe cross-device. Deploy në Vercel, konfigurimi i domain-it, SSL dhe analytics. Training i shkurtër dhe dokumentacion i plotë.</p>
+              <p class="process-v2__step-desc" data-i18n="process.s4d">Testim cross-browser dhe cross-device. Deploy në Vercel, konfigurimi i domain-it, SSL dhe analytics. Training i shkurtër dhe dokumentacion i plotë.</p>
               <div class="process-v2__step-deliverables">
-                <div class="process-v2__step-deliverable">Deploy i plotë</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s4del1">Deploy i plotë</div>
                 <div class="process-v2__step-deliverable">Domain + SSL</div>
-                <div class="process-v2__step-deliverable">Analytics setup</div>
-                <div class="process-v2__step-deliverable">Dokumentacion + training</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s4del3">Analytics setup</div>
+                <div class="process-v2__step-deliverable" data-i18n="process.s4del4">Dokumentacion + training</div>
               </div>
             </div>
           </div>
@@ -1028,7 +1028,7 @@
   <!-- TECH -->
   <section class="tech">
     <div class="tech__container">
-      <span class="section-label reveal-up">/ Teknologjitë</span>
+      <span class="section-label reveal-up" data-i18n="tech.label">/ Teknologjitë</span>
       <div class="tech__grid reveal-up" data-delay="0.1">
         <div class="tech__item" data-tooltip="Markup semantik dhe aksesibël">HTML5</div>
         <div class="tech__item" data-tooltip="BEM, animacione, responsive">CSS3 / BEM</div>
@@ -1049,11 +1049,11 @@
   <!-- BLOG -->
   <section class="blog" id="blog">
     <div class="blog__container">
-      <div class="blog__header"><span class="section-label reveal-up">/ 06 — Blog</span><h2 class="section-title reveal-up" data-delay="0.1">Artikuj & Këshilla</h2></div>
+      <div class="blog__header"><span class="section-label reveal-up" data-i18n="blog.label">/ 06 — Blog</span><h2 class="section-title reveal-up" data-delay="0.1" data-i18n="blog.title">Artikuj & Këshilla</h2></div>
       <div class="blog__grid">
-        <article class="blog-card reveal-up" data-delay="0.1" data-cursor="Lexo"><div class="blog-card__image blog-card__image--purple"><span class="blog-card__cat">Web Design</span></div><div class="blog-card__body"><span class="blog-card__date">15 Dhjetor 2024</span><h3 class="blog-card__title">Pse çdo biznes ka nevojë për faqe web në 2025</h3><p class="blog-card__excerpt">Prezenca online nuk është më opsionale. Zbuloni pse klientët vendosin bazuar në faqen tuaj web para se të telefonojnë.</p><a href="#" class="blog-card__link">Lexo <span>→</span></a></div></article>
-        <article class="blog-card reveal-up" data-delay="0.2" data-cursor="Lexo"><div class="blog-card__image blog-card__image--blue"><span class="blog-card__cat">Performance</span></div><div class="blog-card__body"><span class="blog-card__date">3 Dhjetor 2024</span><h3 class="blog-card__title">Core Web Vitals: Si të optimizoni shpejtësinë</h3><p class="blog-card__excerpt">Google i mat dhe i rankoi. Mësoni si të arrini rezultate të larta pa sakrifikuar dizajnin.</p><a href="#" class="blog-card__link">Lexo <span>→</span></a></div></article>
-        <article class="blog-card reveal-up" data-delay="0.3" data-cursor="Lexo"><div class="blog-card__image blog-card__image--green"><span class="blog-card__cat">SEO</span></div><div class="blog-card__body"><span class="blog-card__date">20 Nëntor 2024</span><h3 class="blog-card__title">SEO për bizneset shqiptare: Ku filloni?</h3><p class="blog-card__excerpt">Hapat praktikë për të u shfaqur në Google kur klientët kërkojnë shërbime si tuajat.</p><a href="#" class="blog-card__link">Lexo <span>→</span></a></div></article>
+        <article class="blog-card reveal-up" data-delay="0.1" data-cursor="Lexo"><div class="blog-card__image blog-card__image--purple"><span class="blog-card__cat">Web Design</span></div><div class="blog-card__body"><span class="blog-card__date" data-i18n="blog.date1">15 Dhjetor 2024</span><h3 class="blog-card__title" data-i18n="blog.title1">Pse çdo biznes ka nevojë për faqe web në 2025</h3><p class="blog-card__excerpt" data-i18n="blog.excerpt1">Prezenca online nuk është më opsionale. Zbuloni pse klientët vendosin bazuar në faqen tuaj web para se të telefonojnë.</p><a href="#" class="blog-card__link" data-i18n="blog.readLink">Lexo <span>→</span></a></div></article>
+        <article class="blog-card reveal-up" data-delay="0.2" data-cursor="Lexo"><div class="blog-card__image blog-card__image--blue"><span class="blog-card__cat">Performance</span></div><div class="blog-card__body"><span class="blog-card__date" data-i18n="blog.date2">3 Dhjetor 2024</span><h3 class="blog-card__title" data-i18n="blog.title2">Core Web Vitals: Si të optimizoni shpejtësinë</h3><p class="blog-card__excerpt" data-i18n="blog.excerpt2">Google i mat dhe i rankoi. Mësoni si të arrini rezultate të larta pa sakrifikuar dizajnin.</p><a href="#" class="blog-card__link" data-i18n="blog.readLink">Lexo <span>→</span></a></div></article>
+        <article class="blog-card reveal-up" data-delay="0.3" data-cursor="Lexo"><div class="blog-card__image blog-card__image--green"><span class="blog-card__cat">SEO</span></div><div class="blog-card__body"><span class="blog-card__date" data-i18n="blog.date3">20 Nëntor 2024</span><h3 class="blog-card__title" data-i18n="blog.title3">SEO për bizneset shqiptare: Ku filloni?</h3><p class="blog-card__excerpt" data-i18n="blog.excerpt3">Hapat praktikë për të u shfaqur në Google kur klientët kërkojnë shërbime si tuajat.</p><a href="#" class="blog-card__link" data-i18n="blog.readLink">Lexo <span>→</span></a></div></article>
       </div>
     </div>
   </section>
@@ -1063,14 +1063,14 @@
     <div class="newsletter__container reveal-up">
       <div class="newsletter__inner glass-card">
         <div class="newsletter__text">
-          <h3>Qëndroni të informuar</h3>
-          <p>Artikuj të rinj, këshilla dhe risi dixhitale — direkt në inboxin tuaj.</p>
+          <h3 data-i18n="newsletter.title">Qëndroni të informuar</h3>
+          <p data-i18n="newsletter.text">Artikuj të rinj, këshilla dhe risi dixhitale — direkt në inboxin tuaj.</p>
         </div>
         <form class="newsletter__form" id="newsletterForm" novalidate>
-          <input class="newsletter__input" type="email" placeholder="email@juaj.al" id="newsletterEmail" aria-label="Email për newsletter"/>
-          <button type="submit" class="btn btn--primary btn--ripple btn--magnetic newsletter__btn">Abonohu</button>
+          <input class="newsletter__input" type="email" placeholder="email@juaj.al" id="newsletterEmail" aria-label="Email për newsletter" data-i18n-placeholder="newsletter.placeholder"/>
+          <button type="submit" class="btn btn--primary btn--ripple btn--magnetic newsletter__btn" data-i18n="newsletter.btn">Abonohu</button>
         </form>
-        <p class="newsletter__note">Pa spam. Mund të çabonoheni kurdo.</p>
+        <p class="newsletter__note" data-i18n="newsletter.note">Pa spam. Mund të çabonoheni kurdo.</p>
       </div>
     </div>
   </section>
@@ -1078,13 +1078,13 @@
   <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="faq__container">
-      <div class="faq__header"><span class="section-label reveal-up">/ Pyetje të shpeshta</span><h2 class="section-title reveal-up" data-delay="0.1">Keni pyetje?</h2></div>
+      <div class="faq__header"><span class="section-label reveal-up" data-i18n="faq.label">/ Pyetje të shpeshta</span><h2 class="section-title reveal-up" data-delay="0.1" data-i18n="faq.title">Keni pyetje?</h2></div>
       <div class="faq__list reveal-up" data-delay="0.2">
-        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span>Sa kohë zgjat ndërtimi i një faqeje web?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p>Varet nga kompleksiteti. Një Landing Page mund të jetë gati brenda 5–7 ditëve. Një faqe korporatë zakonisht kërkon 2–4 javë. Platformat dhe sistemet komplekse mund të kërkojnë 4–8 javë.</p></div></div>
-        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span>A mund ta menaxhoj vetë faqen pas dorëzimit?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p>Po, absolutisht. Të gjitha projektet Professional dhe Enterprise vijnë me panel admin intuitiv. Mund të ndryshoni tekste, imazhe dhe produkte pa njohuri teknike.</p></div></div>
-        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span>A punoni me klientë jashtë Shqipërisë?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p>Po, punojmë me klientë në të gjithë rajonin dhe ndërkombëtarisht. Komunikojmë në shqip, anglisht dhe italisht.</p></div></div>
-        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span>Si funksionon procesi i pagesës?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p>Punojmë me 50% avans para fillimit dhe 50% pas aprovimit final. Për projekte të mëdha ofrojmë plane pagese në 3 këste.</p></div></div>
-        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span>A ofroni hosting dhe domain?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p>Deployojmë falas në Vercel për projekte statike dhe dinamike. Për domain, ju ndihmojmë ta regjistroni dhe konfiguroni.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span data-i18n="faq.q1">Sa kohë zgjat ndërtimi i një faqeje web?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p data-i18n="faq.a1">Varet nga kompleksiteti. Një Landing Page mund të jetë gati brenda 5–7 ditëve. Një faqe korporatë zakonisht kërkon 2–4 javë. Platformat dhe sistemet komplekse mund të kërkojnë 4–8 javë.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span data-i18n="faq.q2">A mund ta menaxhoj vetë faqen pas dorëzimit?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p data-i18n="faq.a2">Po, absolutisht. Të gjitha projektet Professional dhe Enterprise vijnë me panel admin intuitiv. Mund të ndryshoni tekste, imazhe dhe produkte pa njohuri teknike.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span data-i18n="faq.q3">A punoni me klientë jashtë Shqipërisë?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p data-i18n="faq.a3">Po, punojmë me klientë në të gjithë rajonin dhe ndërkombëtarisht. Komunikojmë në shqip, anglisht dhe italisht.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span data-i18n="faq.q4">Si funksionon procesi i pagesës?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p data-i18n="faq.a4">Punojmë me 50% avans para fillimit dhe 50% pas aprovimit final. Për projekte të mëdha ofrojmë plane pagese në 3 këste.</p></div></div>
+        <div class="faq-item"><button class="faq-item__question" aria-expanded="false"><span data-i18n="faq.q5">A ofroni hosting dhe domain?</span><span class="faq-item__icon">+</span></button><div class="faq-item__answer"><p data-i18n="faq.a5">Deployojmë falas në Vercel për projekte statike dhe dinamike. Për domain, ju ndihmojmë ta regjistroni dhe konfiguroni.</p></div></div>
       </div>
     </div>
   </section>
@@ -1095,17 +1095,17 @@
       <div class="contact__bg-text" aria-hidden="true">LET'S BUILD</div>
       <div class="contact__grid">
         <div class="contact__info">
-          <span class="section-label reveal-up">/ 07 — Kontakt</span>
-          <h2 class="contact__title reveal-up" data-delay="0.1">Gati të filloni<br/><em>projektin tuaj?</em></h2>
-          <p class="contact__desc reveal-up" data-delay="0.2">Na tregoni idenë tuaj dhe ne do t'ju kthejmë përgjigje brenda 24 orëve me një propozim të personalizuar.</p>
+          <span class="section-label reveal-up" data-i18n="contact.label">/ 07 — Kontakt</span>
+          <h2 class="contact__title reveal-up" data-delay="0.1"><span data-i18n="contact.titlePre">Gati të filloni</span><br/><em data-i18n="contact.titleEm">projektin tuaj?</em></h2>
+          <p class="contact__desc reveal-up" data-delay="0.2" data-i18n="contact.desc">Na tregoni idenë tuaj dhe ne do t'ju kthejmë përgjigje brenda 24 orëve me një propozim të personalizuar.</p>
           <div class="contact__details reveal-up" data-delay="0.3">
-            <button class="contact__detail-link contact__copy-email" data-copy="hello@etherstudio.al"><span>✉</span>hello@etherstudio.al<span class="contact__copy-hint">kopjo</span></button>
+            <button class="contact__detail-link contact__copy-email" data-copy="hello@etherstudio.al"><span>✉</span>hello@etherstudio.al<span class="contact__copy-hint" data-i18n="contact.copyHint">kopjo</span></button>
             <a href="https://wa.me/355XXXXXXXXX" class="contact__detail-link" target="_blank" rel="noopener"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V4a2 2 0 00-2-2z" stroke="currentColor" stroke-width="1.5"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>+355 XX XXX XXXX</a>
-            <span class="contact__detail-link"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s7-7.5 7-12.5A7 7 0 005 9.5C5 14.5 12 22 12 22z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></span>Durrës, Shqipëri</span>
+            <span class="contact__detail-link"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s7-7.5 7-12.5A7 7 0 005 9.5C5 14.5 12 22 12 22z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></span><span data-i18n="contact.city">Durrës, Shqipëri</span></span>
           </div>
           <div class="contact__availability reveal-up" data-delay="0.35">
             <div class="contact__avail-dot" aria-hidden="true"></div>
-            <div><strong>Disponibël për projekte të reja</strong><p>Hapje e ardhshme: Janar 2026</p></div>
+            <div><strong data-i18n="contact.availTitle">Disponibël për projekte të reja</strong><p data-i18n="contact.availDate">Hapje e ardhshme: Janar 2026</p></div>
           </div>
           <div class="contact__socials reveal-up" data-delay="0.4">
             <a href="#" class="contact__social btn--magnetic" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
@@ -1114,20 +1114,20 @@
         </div>
         <form class="contact-form reveal-up" id="contactForm" data-delay="0.2" novalidate>
           <div class="contact-form__row">
-            <div class="contact-form__group"><label class="contact-form__label" for="formName">Emri juaj *</label><input class="contact-form__input" type="text" id="formName" name="name" placeholder="p.sh. Arben Gjoka" autocomplete="name"/><span class="contact-form__error" id="errorName"></span></div>
-            <div class="contact-form__group"><label class="contact-form__label" for="formEmail">Email *</label><input class="contact-form__input" type="email" id="formEmail" name="email" placeholder="ju@kompania.al" autocomplete="email"/><span class="contact-form__error" id="errorEmail"></span></div>
+            <div class="contact-form__group"><label class="contact-form__label" for="formName" data-i18n="contact.fName">Emri juaj *</label><input class="contact-form__input" type="text" id="formName" name="name" placeholder="p.sh. Arben Gjoka" autocomplete="name" data-i18n-placeholder="contact.fNamePh"/><span class="contact-form__error" id="errorName"></span></div>
+            <div class="contact-form__group"><label class="contact-form__label" for="formEmail" data-i18n="contact.fEmail">Email *</label><input class="contact-form__input" type="email" id="formEmail" name="email" placeholder="ju@kompania.al" autocomplete="email"/><span class="contact-form__error" id="errorEmail"></span></div>
           </div>
           <div class="contact-form__row">
-            <div class="contact-form__group"><label class="contact-form__label" for="formPhone">Telefon</label><input class="contact-form__input" type="tel" id="formPhone" name="phone" placeholder="+355 XX XXX XXXX"/></div>
-            <div class="contact-form__group"><label class="contact-form__label" for="formBudget">Buxheti</label><select class="contact-form__input contact-form__select" id="formBudget" name="budget"><option value="">Zgjidhni buxhetin...</option><option>€149 — Starter</option><option>€249 — Standard</option><option>€449 — Professional</option><option>€999+ — Enterprise</option></select></div>
+            <div class="contact-form__group"><label class="contact-form__label" for="formPhone" data-i18n="contact.fPhone">Telefon</label><input class="contact-form__input" type="tel" id="formPhone" name="phone" placeholder="+355 XX XXX XXXX"/></div>
+            <div class="contact-form__group"><label class="contact-form__label" for="formBudget" data-i18n="contact.fBudget">Buxheti</label><select class="contact-form__input contact-form__select" id="formBudget" name="budget"><option value="" data-i18n="contact.fBudgetPh">Zgjidhni buxhetin...</option><option>€149 — Starter</option><option>€249 — Standard</option><option>€449 — Professional</option><option>€999+ — Enterprise</option></select></div>
           </div>
-          <div class="contact-form__group"><label class="contact-form__label" for="formService">Lloji i projektit *</label><select class="contact-form__input contact-form__select" id="formService" name="service"><option value="">Zgjidhni...</option><option>Faqe Web Profesionale</option><option>Sistem / Platformë</option><option>E-Commerce</option><option>PWA / Aplikacion</option><option>Tjetër</option></select><span class="contact-form__error" id="errorService"></span></div>
-          <div class="contact-form__group"><label class="contact-form__label" for="formMessage">Mesazhi *</label><textarea class="contact-form__input contact-form__textarea" id="formMessage" name="message" rows="4" placeholder="Çfarë doni të ndërtoni?"></textarea><div class="contact-form__meta"><span class="contact-form__error" id="errorMessage"></span><span class="contact-form__char" id="charCount">0 / 500</span></div></div>
+          <div class="contact-form__group"><label class="contact-form__label" for="formService" data-i18n="contact.fService">Lloji i projektit *</label><select class="contact-form__input contact-form__select" id="formService" name="service"><option value="" data-i18n="contact.fServicePh">Zgjidhni...</option><option data-i18n="contact.fSOpt1">Faqe Web Profesionale</option><option data-i18n="contact.fSOpt2">Sistem / Platformë</option><option>E-Commerce</option><option data-i18n="contact.fSOpt4">PWA / Aplikacion</option><option data-i18n="contact.fSOpt5">Tjetër</option></select><span class="contact-form__error" id="errorService"></span></div>
+          <div class="contact-form__group"><label class="contact-form__label" for="formMessage" data-i18n="contact.fMessage">Mesazhi *</label><textarea class="contact-form__input contact-form__textarea" id="formMessage" name="message" rows="4" placeholder="Çfarë doni të ndërtoni?" data-i18n-placeholder="contact.fMessagePh"></textarea><div class="contact-form__meta"><span class="contact-form__error" id="errorMessage"></span><span class="contact-form__char" id="charCount">0 / 500</span></div></div>
           <button type="submit" class="btn btn--primary contact-form__submit btn--ripple btn--magnetic" id="formSubmit">
-            <span class="contact-form__submit-text">Dërgoni Mesazhin</span>
-            <span class="contact-form__submit-loading"><span class="contact-form__spinner"></span>Duke dërguar...</span>
+            <span class="contact-form__submit-text" data-i18n="contact.submitBtn">Dërgoni Mesazhin</span>
+            <span class="contact-form__submit-loading"><span class="contact-form__spinner"></span><span data-i18n="contact.submitting">Duke dërguar...</span></span>
           </button>
-          <div class="contact-form__success" id="formSuccess" role="alert"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#22c55e" stroke-width="1.5"/><path d="M6 10L9 13L14 7" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg>Mesazhi u dërgua! Do t'ju kontaktojmë brenda 24 orëve.</div>
+          <div class="contact-form__success" id="formSuccess" role="alert"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#22c55e" stroke-width="1.5"/><path d="M6 10L9 13L14 7" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="contact.successMsg">Mesazhi u dërgua! Do t'ju kontaktojmë brenda 24 orëve.</span></div>
         </form>
       </div>
     </div>
@@ -1141,15 +1141,15 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="#" class="footer__logo"><svg viewBox="0 0 48 24" fill="none" width="36" height="18"><path d="M2 5H22M2 12H17M2 19H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M28 5L38 19M48 5L38 19" stroke="#c9f53b" stroke-width="2" stroke-linecap="round"/></svg>ETHER<span>.</span></a>
-          <p>Web & Systems Studio — Shqipëri</p>
+          <p data-i18n="footer.tagline">Web & Systems Studio — Shqipëri</p>
         </div>
         <div class="footer__cols">
-          <div class="footer__col"><h4>Shërbimet</h4><a href="#services">Faqe Web</a><a href="#services">Sisteme</a><a href="#services">E-Commerce</a><a href="#services">PWA</a></div>
-          <div class="footer__col"><h4>Studio</h4><a href="#about">Rreth nesh</a><a href="#work">Projektet</a><a href="#blog">Blog</a><a href="#process">Procesi</a></div>
-          <div class="footer__col"><h4>Kontakt</h4><a href="mailto:hello@etherstudio.al">Email</a><a href="https://wa.me/355XXXXXXXXX" target="_blank">WhatsApp</a><a href="#" target="_blank">GitHub</a><a href="#" target="_blank">LinkedIn</a></div>
+          <div class="footer__col"><h4 data-i18n="footer.col1h">Shërbimet</h4><a href="#services" data-i18n="footer.col1a">Faqe Web</a><a href="#services" data-i18n="footer.col1b">Sisteme</a><a href="#services">E-Commerce</a><a href="#services">PWA</a></div>
+          <div class="footer__col"><h4 data-i18n="footer.col2h">Studio</h4><a href="#about" data-i18n="footer.col2a">Rreth nesh</a><a href="#work" data-i18n="footer.col2b">Projektet</a><a href="#blog">Blog</a><a href="#process" data-i18n="footer.col2d">Procesi</a></div>
+          <div class="footer__col"><h4 data-i18n="footer.col3h">Kontakt</h4><a href="mailto:hello@etherstudio.al" data-i18n="footer.col3a">Email</a><a href="https://wa.me/355XXXXXXXXX" target="_blank">WhatsApp</a><a href="#" target="_blank">GitHub</a><a href="#" target="_blank">LinkedIn</a></div>
         </div>
       </div>
-      <div class="footer__bottom"><span>© 2025 Ether Studio. Të gjitha të drejtat e rezervuara.</span><span>Ndërtuar me kujdes në Shqipëri</span></div>
+      <div class="footer__bottom"><span data-i18n="footer.copyright">© 2025 Ether Studio. Të gjitha të drejtat e rezervuara.</span><span data-i18n="footer.builtIn">Ndërtuar me kujdes në Shqipëri</span></div>
     </div>
   </footer>
 

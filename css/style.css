@@ -867,7 +867,6 @@ html{transition:background-color .5s cubic-bezier(.25,.46,.45,.94),color .5s cub
 @media(max-width:600px){
   .awards__grid{grid-template-columns:1fr}
   .media-bar__logos{gap:20px}
-  .lang-toggle{top:auto;bottom:80px;right:80px}
 }
 
 /* ============================================
@@ -909,13 +908,25 @@ html,body{max-width:100%;overflow-x:hidden}
 /* === MOBILE NAV FIX: hide CTA button, show only hamburger === */
 @media (max-width:860px){
   .nav__cta,.nav__availability{display:none}
-  .nav__menu-btn{display:flex;margin-left:auto}
+  .nav__menu-btn{display:flex;margin-left:8px}
   .nav{padding:0 16px}
   /* The logo mark uses 3 horizontal lines which can visually read as a second
      hamburger icon next to the real menu button on narrow screens — shrink it
      and drop the separate checkmark glyph so it reads clearly as a wordmark */
   .nav__logo svg{width:34px;height:17px}
   .nav__logo span{font-size:1.05rem}
+
+  /* Language toggle is essential functionality (not decorative), so on mobile
+     it stays fixed in the top bar area, positioned just left of the hamburger
+     button, always visible without affecting page layout flow. */
+  .lang-toggle{
+    position:fixed;
+    top:14px;
+    right:64px;
+    opacity:1;
+    transition:none;
+    z-index:101;
+  }
 }
 
 /* Hamburger -> X icon transform */
@@ -934,7 +945,7 @@ html,body{max-width:100%;overflow-x:hidden}
 /* === FLOATING ACTION BUTTONS: consolidate on mobile to avoid stacking === */
 @media (max-width:860px){
   /* Hide secondary floating utilities on small screens; keep WhatsApp + back-to-top only */
-  .sound-toggle,.lang-toggle,.theme-toggle{display:none!important}
+  .sound-toggle,.theme-toggle{display:none!important}
   .live-chat{display:none!important}
   .chat-panel{display:none!important}
 

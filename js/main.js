@@ -280,13 +280,24 @@ function initRevealStagger(){ makeObserver('.reveal-stagger', .1); }
 function initClipReveal()   { makeObserver('.clip-reveal', .2); }
 
 /* ── TYPEWRITER ──────────────────────────── */
+let typewriterState = null;
+let refreshCalculatorLabels = null;
+let refreshStackPreviewLabel = null;
+
+function getTypewriterWords() {
+  return [1,2,3,4,5,6].map(n => t(`typewriter.word${n}`));
+}
+
 function initTypewriter() {
   const el = document.getElementById('typewriter');
   if (!el) return;
-  const words = ['eksperiencë','platforma','sisteme','dyqane online','aplikacione','të ardhmen'];
   let wi = 0, ci = 0, del = false;
+  let words = getTypewriterWords();
+  let stopped = false;
+
   function type() {
-    const w = words[wi];
+    if (stopped) return;
+    const w = words[wi % words.length];
     if (!del) {
       el.textContent = w.slice(0, ++ci);
       if (ci === w.length) { del = true; setTimeout(type, 1800); return; }
@@ -296,7 +307,23 @@ function initTypewriter() {
     }
     setTimeout(type, del ? 40 : 75);
   }
+
+  typewriterState = {
+    restart() {
+      stopped = true;
+      words = getTypewriterWords();
+      wi = 0; ci = 0; del = false;
+      stopped = false;
+      el.textContent = '';
+      type();
+    }
+  };
+
   type();
+}
+
+function refreshTypewriterWords() {
+  if (typewriterState) typewriterState.restart();
 }
 
 /* ── ODOMETERS ───────────────────────────── */
@@ -464,9 +491,9 @@ function initContactForm() {
   function validateField(el) {
     const errEl = document.getElementById('error'+el.id.replace('form',''));
     let err = '';
-    if (!el.value.trim()) err = 'Kjo fushë është e detyrueshme.';
-    else if (el.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) err = 'Email i pavlefshëm.';
-    else if (el.id==='formMessage' && el.value.trim().length<10) err = 'Minimumi 10 karaktere.';
+    if (!el.value.trim()) err = t('form.required');
+    else if (el.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) err = t('form.invalidEmail');
+    else if (el.id==='formMessage' && el.value.trim().length<10) err = t('form.minChars');
     if (errEl) errEl.textContent = err;
     el.classList.toggle('is-error', !!err);
     el.classList.toggle('is-valid', !err && !!el.value.trim());
@@ -527,6 +554,20 @@ function initCalculator() {
   const breakdownEl = document.getElementById('calcBreakdown');
   if (!amountEl) return;
 
+  // Fixed identifiers (data-label, used for Set uniqueness) mapped to their
+  // translation keys, so the displayed text updates with the language toggle
+  // while the underlying identifiers stay stable.
+  const LABEL_KEY = {
+    'Landing Page':'calc.opt1', 'Faqe Korporatë':'calc.opt2', 'E-Commerce':'calc.opt3', 'Platformë/SaaS':'calc.opt4',
+    'Template bazë':'calc.opt5', 'Design custom':'calc.opt6', 'Design premium':'calc.opt7',
+    'Bilinguale':'calc.opt8', 'CMS/Admin':'calc.opt9', 'PWA':'calc.opt10', 'SEO avancuar':'calc.opt11',
+    'Pa support':'calc.opt12', '1 muaj':'calc.opt13', '3 muaj':'calc.opt14'
+  };
+  function labelFor(dataLabel) {
+    const key = LABEL_KEY[dataLabel];
+    return key ? t(key) : dataLabel;
+  }
+
   const state = { type:150, design:0, extras:new Set(), support:0 };
   const labels = { type:'Landing Page', design:'Template bazë', support:'Pa support' };
 
@@ -545,10 +586,10 @@ function initCalculator() {
     animNum(amountEl, parseInt(amountEl.textContent)||0, total);
     breakdownEl.innerHTML = '';
     const items = [
-      {label:labels.type,val:state.type},
-      ...(state.design>0?[{label:labels.design,val:state.design}]:[]),
-      ...Array.from(state.extras).map(btn=>({label:btn.dataset.label,val:parseInt(btn.dataset.value)})),
-      ...(state.support>0?[{label:labels.support,val:state.support}]:[])
+      {label:labelFor(labels.type),val:state.type},
+      ...(state.design>0?[{label:labelFor(labels.design),val:state.design}]:[]),
+      ...Array.from(state.extras).map(btn=>({label:labelFor(btn.dataset.label),val:parseInt(btn.dataset.value)})),
+      ...(state.support>0?[{label:labelFor(labels.support),val:state.support}]:[])
     ];
     items.forEach(item => {
       const row = document.createElement('div');
@@ -581,6 +622,7 @@ function initCalculator() {
   });
 
   recalc();
+  refreshCalculatorLabels = recalc;
 }
 
 /* ── TOOLTIPS ────────────────────────────── */
@@ -614,9 +656,9 @@ function initNewsletter() {
     const inp = document.getElementById('newsletterEmail');
     if (!inp.value||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)) { inp.style.borderColor='var(--danger)'; return; }
     const btn = form.querySelector('.newsletter__btn');
-    btn.textContent='✓ U abonuat!'; btn.style.background='var(--success)';
+    btn.textContent=t('newsletter.subscribed'); btn.style.background='var(--success)';
     inp.value=''; inp.style.borderColor='';
-    setTimeout(() => { btn.textContent='Abonohu'; btn.style.background=''; }, 4000);
+    setTimeout(() => { btn.textContent=t('newsletter.btn'); btn.style.background=''; }, 4000);
   });
 }
 
@@ -698,25 +740,36 @@ function initStackShowcase() {
     node:    ['NutriTrack API','Auth Service','Webhook Handler'],
     supabase:['NutriTrack Platform','Admin Panel Pro','Auth Hub'],
     vercel:  ['Priska Electronics','AMAL Travel','NutriTrack','Ether Studio'],
-    git:     ['Çdo projekt'],
+    git:     [null], // resolved to t('stack.everyProject') at render time
     figma:   ['Ether Studio Design','NutriTrack UI','Priska Mockups'],
     ts:      ['NutriTrack Platform','Dashboard Pro','API Layer'],
     pg:      ['NutriTrack DB','Admin Panel DB','User Analytics']
   };
+
+  let activeTech = 'html';
+
+  function render() {
+    const btn = document.querySelector(`.stack__item[data-tech="${activeTech}"]`);
+    if (!btn) return;
+    const projects = (techProjects[activeTech] || []).map(p => p === null ? t('stack.everyProject') : p);
+    preview.innerHTML = `
+      <span class="stack__preview-label">${t('stack.previewPrefix')} ${btn.textContent}</span>
+      <div class="stack__preview-items">${projects.map(p=>`<span>${p}</span>`).join('')}</div>
+    `;
+  }
 
   items.forEach(btn => {
     btn.addEventListener('click', () => {
       items.forEach(b => { b.classList.remove('stack__item--active'); b.setAttribute('aria-pressed','false'); });
       btn.classList.add('stack__item--active');
       btn.setAttribute('aria-pressed','true');
-      const tech = btn.dataset.tech;
-      const projects = techProjects[tech] || [];
-      preview.innerHTML = `
-        <span class="stack__preview-label">Projekte me ${btn.textContent}</span>
-        <div class="stack__preview-items">${projects.map(p=>`<span>${p}</span>`).join('')}</div>
-      `;
+      activeTech = btn.dataset.tech;
+      render();
     });
   });
+
+  render();
+  refreshStackPreviewLabel = render;
 }
 
 /* ── COPY BUTTONS ────────────────────────── */
@@ -726,7 +779,7 @@ function initCopyButtons() {
       const text = btn.dataset.copy;
       navigator.clipboard?.writeText(text).then(() => {
         const hint = btn.querySelector('.contact__copy-hint, .mobile-menu__copy-hint');
-        if (hint) { hint.textContent='copiato!'; hint.classList.add('is-copied'); setTimeout(() => { hint.textContent='kopjo'; hint.classList.remove('is-copied'); }, 2500); }
+        if (hint) { hint.textContent=t('contact.copied'); hint.classList.add('is-copied'); setTimeout(() => { hint.textContent=t('contact.copyHint'); hint.classList.remove('is-copied'); }, 2500); }
       }).catch(() => {});
     });
   });
@@ -1127,13 +1180,9 @@ function initLiveChat() {
   const msgs   = document.getElementById('chatMessages');
   if (!bubble || !panel) return;
 
-  const botReplies = [
-    'Faleminderit që na kontaktuat! Si mund t\'ju ndihmojmë?',
-    'Për projekte urgjente mund të na shkruani edhe në WhatsApp.',
-    'Zakonisht i kthejmë përgjigje brenda 2 orëve.',
-    'Mund të na tregoni më shumë për projektin tuaj?',
-    'Me kënaqësi! Do t\'ju dërgojmë një propozim të detajuar.'
-  ];
+  function getBotReplies() {
+    return [1,2,3,4,5].map(n => t(`chat.reply${n}`));
+  }
   let replyIdx = 0;
 
   bubble.addEventListener('click', () => {
@@ -1157,7 +1206,7 @@ function initLiveChat() {
     if (!text) return;
     addMsg(text, 'user');
     input.value = '';
-    setTimeout(() => addMsg(botReplies[replyIdx++ % botReplies.length], 'bot'), 900);
+    setTimeout(() => { const replies = getBotReplies(); addMsg(replies[replyIdx++ % replies.length], 'bot'); }, 900);
   }
 
   send?.addEventListener('click', sendMsg);
@@ -1177,31 +1226,684 @@ function initLiveChat() {
   }
 }
 
+const I18N = {
+  sq: {
+    "chat.bubbleText": "Na shkruani — përgjigjemi brenda 2 orëve",
+    "chat.online": "Online tani",
+    "chat.greeting": "Mirëdita! Si mund t'ju ndihmojmë sot?",
+    "cookie.title": "Cookies",
+    "cookie.text": "Përdorim cookies për të përmirësuar përvojën tuaj. Duke vazhduar, pranoni",
+    "cookie.policyLink": "politikën tonë",
+    "cookie.accept": "Pranoj",
+    "cookie.decline": "Jo faleminderit",
+    "nav.services": "Shërbimet",
+    "nav.work": "Projektet",
+    "nav.about": "Rreth nesh",
+    "nav.pricing": "Çmimet",
+    "nav.blog": "Blog",
+    "nav.available": "Pranojmë projekte",
+    "nav.startProject": "Fillo Projektin",
+    "nav.contact": "Kontakt",
+    "hero.eyebrow": "Studio disponibël — Pranojmë projekte të reja",
+    "hero.line1": "Ne ndërtojmë",
+    "hero.line2": "dixhitale",
+    "hero.sub": "Nga faqet web të shpejta deri tek sistemet komplekse — çdo piksel dhe çdo linjë kodi me qëllim.",
+    "hero.cta1": "Shiko Projektet",
+    "hero.cta2": "Kalkulo çmimin",
+    "hero.stat1": "Projekte",
+    "hero.stat2": "Vite",
+    "hero.stat3": "% Kënaqur",
+    "trusted.label": "Besuar nga",
+    "media.label": "Featured in",
+    "stats.visitors": "Vizitorë aktiv sot",
+    "stats.projects": "Projekte të nisura këtë muaj",
+    "stats.commits": "Commit-e sot",
+    "stats.responseLabel": "Koha mesatare e përgjigjes",
+    "stats.responseVal": "2 orë",
+    "hscroll.label": "/ Projektet — Scroll →",
+    "work.title": "Punë e zgjedhur",
+    "hscroll.desc1": "Faqe dyqani bilinguiste me katalog, filtra dhe integrim WhatsApp.",
+    "hscroll.desc2": "Faqe luksike me animacione scroll cinematike dhe dizajn dark.",
+    "hscroll.desc3": "Platformë dietologjike me auth multi-rol, charts dhe chat real-time.",
+    "hscroll.desc4": "Agjenci udhëtimesh me AI chat, harta Leaflet.js dhe dark/light mode.",
+    "hscroll.desc5": "Aplikacion lojë kartash me gjurmim rezultatesh, instalueshëm si app native.",
+    "hscroll.desc6": "Panel administrimi me role-based auth, analytics dhe menaxhim përmbajtjeje.",
+    "hscroll.hint": "Drag ose scroll për të parë më shumë",
+    "services.label": "/ 01 — Shërbimet",
+    "services.title": "Çfarë ndërtojmë",
+    "services.card1.title": "Faqe Web Profesionale",
+    "services.card1.desc": "Faqe moderne, të shpejta dhe responsive — ndërtuara me HTML/CSS/JS ose framework-e moderne. SEO-optimized nga baza.",
+    "services.card2.title": "Sisteme & Platforma",
+    "services.card2.desc": "Platforma të personalizuara për menaxhimin e biznesit, regjistrime, dashboards dhe automatizime — scalable dhe të qëndrueshme.",
+    "services.card3.title": "E-Commerce",
+    "services.card3.desc": "Dyqane online me UX të optimizuar për konvertim, integrimin e pagesave dhe menaxhimin e inventarit në kohë reale.",
+    "services.card4.title": "PWA & Aplikacione",
+    "services.card4.desc": "Aplikacione web progresive që funksionojnë offline, instalohen si app native dhe ofrojnë performance maksimale.",
+    "work.label": "/ 02 — Projektet",
+    "work.title2": "Punë e zgjedhur",
+    "work.filterAll": "Të gjitha",
+    "work.item1.desc": "Faqe dyqani profesionale dygjuhësh (SQ/EN) për elektronikë dhe pajisje shtëpiake.",
+    "work.viewLink": "Shiko",
+    "work.item2.desc": "Faqe web me estetikë luksike, animacione scroll cinematike dhe arkitekturë BEM.",
+    "work.item3.desc": "Platformë full-stack për menaxhimin e pacientëve dietologjikë me autentifikim multi-rol.",
+    "work.item4.desc": "Agjenci udhëtimesh bilinguiste me AI chat, harta interactive Leaflet.js dhe dark/light mode.",
+    "case.label": "/ Case Study",
+    "case.title": "Priska Electronics — Nga zero tek live",
+    "case.problemLabel": "Sfida",
+    "case.problemText": "Kompania kishte vetëm një numër WhatsApp. Pa faqe web, pa prezencë online, dhe klientët nuk e gjenin online fare.",
+    "case.metric1": "Vizitorë/muaj",
+    "case.metric2": "Online sales",
+    "case.metric3": "Google rank",
+    "case.solutionLabel": "Rezultati — 30 ditë",
+    "case.solutionText": "Faqe dygjuhëshe me katalog produktesh, filtra dhe integrim WhatsApp. Mobile-first, PWA, SEO bazik.",
+    "case.metric4": "Vizitorë/muaj",
+    "case.metric5": "Kërkesa produktesh",
+    "case.metric6": "Google \"elektronikë durrës\"",
+    "case.before": "Para",
+    "case.after": "Pas",
+    "case.step1": "Discovery",
+    "case.step1d": "3 ditë — Analiza e tregut",
+    "case.step2": "Design",
+    "case.step2d": "5 ditë — Wireframes, prototip",
+    "case.step3": "Dev",
+    "case.step3d": "8 ditë — Kod i pastër, PWA",
+    "case.step4": "Launch",
+    "case.step4d": "2 ditë — Deploy, training",
+    "about.label": "/ 03 — Rreth nesh",
+    "about.titlePre": "Studio e ndërtuar mbi",
+    "about.titleEm": "kualitet",
+    "about.text": "Ether Studio është një studio e specializuar web që kombinon dizajnin e rafinuar me inxhinierinë e pastër. Ndërtojmë produkte dixhitale që funksionojnë, duken mirë dhe e bëjnë biznesin tuaj të rritet.",
+    "about.val1t": "Cilësi pa kompromis",
+    "about.val1d": "Kodi i pastër, i dokumentuar dhe i testuar.",
+    "about.val2t": "Transparencë totale",
+    "about.val2d": "Ju dini çdo hap të procesit, gjithmonë.",
+    "about.val3t": "Afate të respektuara",
+    "about.val3d": "Ne dorëzojmë në kohë — çdo herë.",
+    "about.role": "Web & Systems Studio — Shqipëri",
+    "about.statProjects": "Projekte",
+    "about.statYears": "Vite",
+    "about.statActive": "Aktiv",
+    "timeline.label": "/ Historia jonë",
+    "timeline.t1": "Fillimi",
+    "timeline.d1": "Projektet e para — faqe të vogla për biznese lokale.",
+    "timeline.t2": "Zgjerimi",
+    "timeline.d2": "Kalimi tek React dhe Next.js. Sisteme të plota me backend.",
+    "timeline.t3": "SaaS & Platforma",
+    "timeline.d3": "Platforma komplekse me autentifikim, role dhe API integration.",
+    "timeline.t4": "Studio e plotë",
+    "timeline.d4": "Ether Studio — web, sisteme dhe AI-powered produkte dixhitale.",
+    "stack.label": "/ Teknologjitë",
+    "stack.title": "Stack-u ynë",
+    "stack.sub": "Klikoni një teknologji për të parë çfarë kemi ndërtuar me të.",
+    "awards.label": "/ Njohje & Partneritete",
+    "awards.title": "Çfarë kemi arritur",
+    "awards.org1": "StartupAL Awards",
+    "awards.org2": "Client Choice Award",
+    "awards.org3": "Albanian Freelancers",
+    "awards.org4": "Tech Balkans Magazine",
+    "os.label": "/ Open Source",
+    "os.title": "Kontribute falas",
+    "os.desc1": "PWA për gjurmimin e rezultateve të lojës Xing. Mobile-first, offline support, iOS optimized.",
+    "os.desc2": "E-Commerce bilinguale SQ/EN me katalog produktesh, filtra dhe integrim WhatsApp.",
+    "os.desc3": "Template falas për agency/studio sites. Dark luxury, BEM, animacione, PWA-ready.",
+    "comp.label": "/ Pse Ether?",
+    "comp.title": "Ether vs të tjerët",
+    "comp.bigAgency": "Agjenci e madhe",
+    "comp.row1": "Çmim transparent",
+    "comp.row2": "Kod i pastër & dokumentuar",
+    "comp.row3": "Komunikim i drejtpërdrejtë",
+    "comp.row4": "Support pas lansimit",
+    "comp.row5": "Afate të garantuara",
+    "comp.row6": "Çmim i arsyeshëm",
+    "testim.label": "/ Klientët flasin",
+    "testim.title": "Çfarë thonë ata",
+    "testim.text1": "\"Ether Studio transformoi idenë tonë në një faqe web që tejkalon çdo pritshmëri. Profesionalizëm i rrallë dhe rezultat i jashtëzakonshëm.\"",
+    "testim.role1": "CEO, TechStart Albania",
+    "testim.text2": "\"Platforma që ndërtuan na kurseu mbi 20 orë pune në javë. Sistemi është intuitiv, i shpejtë dhe funksionon pa problem 24/7.\"",
+    "testim.role2": "Drejtor, LogistikAL",
+    "testim.text3": "\"Dyqani ynë online u lansua në kohë, nën buxhet dhe shitjet online u rritën 340% në muajin e parë.\"",
+    "testim.role3": "Pronare, BoutiqueAL",
+    "pricing.label": "/ 04 — Çmimet",
+    "pricing.title": "Paketa transparente",
+    "pricing.sub": "Pa tarifa të fshehura. Çmime të drejta për punë cilësore.",
+    "pricing.p1desc": "Për biznese të reja dhe profesionistë që duan prezencë online të shpejtë.",
+    "pricing.f1": "Faqe 1–5 seksione",
+    "pricing.f2": "Design responsive",
+    "pricing.f3": "SEO bazik",
+    "pricing.f4": "Formular kontakti",
+    "pricing.f5": "Deploy në Vercel",
+    "pricing.f6": "CMS / Panel admin",
+    "pricing.f7": "E-Commerce",
+    "pricing.startBtn": "Fillo tani",
+    "pricing.p2desc": "Për biznese me nevoja mesatare — faqe e plotë pa CMS, gati për t'u rritur.",
+    "pricing.f8": "Faqe korporatë e plotë",
+    "pricing.f9": "Animacione bazike",
+    "pricing.f10": "Bilinguale SQ/EN",
+    "pricing.f11": "Deploy + domain setup",
+    "pricing.f12": "PWA support",
+    "pricing.popular": "Më i zgjedhuri",
+    "pricing.p3desc": "Për biznese serioze që duan faqe të plotë me funksionalitete të avancuara.",
+    "pricing.f13": "Faqe e plotë multi-seksion",
+    "pricing.f6b": "CMS / Panel admin",
+    "pricing.f14": "Animacione & interaktivitet",
+    "pricing.f12b": "PWA support",
+    "pricing.f15": "1 muaj support",
+    "pricing.from": "nga",
+    "pricing.p4desc": "Platforma komplekse, sisteme me bazë të dhënash dhe zgjidhje të personalizuara.",
+    "pricing.f16": "Gjithçka nga Professional",
+    "pricing.f17": "E-Commerce i plotë",
+    "pricing.f18": "Sisteme & SaaS",
+    "pricing.f19": "API Integration",
+    "pricing.f20": "3 muaj support",
+    "pricing.f21": "SLA i garantuar",
+    "pricing.f22": "Auth & Roles",
+    "pricing.contactBtn": "Na kontaktoni",
+    "calc.label": "/ Kalkulo",
+    "calc.title": "Llogarit çmimin tuaj",
+    "calc.sub": "Zgjidhni opsionet dhe merrni një vlerësim të menjëhershëm.",
+    "calc.groupType": "Lloji i projektit",
+    "calc.opt1": "Landing Page",
+    "calc.opt2": "Faqe Korporatë",
+    "calc.opt3": "E-Commerce",
+    "calc.opt4": "Platformë/SaaS",
+    "calc.groupDesign": "Design",
+    "calc.opt5": "Template bazë",
+    "calc.opt6": "Design custom",
+    "calc.opt7": "Design premium",
+    "calc.groupExtras": "Funksionalitete shtesë",
+    "calc.opt8": "Bilinguale +80€",
+    "calc.opt9": "CMS/Admin +120€",
+    "calc.opt10": "PWA +100€",
+    "calc.opt11": "SEO avancuar +100€",
+    "calc.groupSupport": "Support pas lansimit",
+    "calc.opt12": "Pa support",
+    "calc.opt13": "1 muaj +80€",
+    "calc.opt14": "3 muaj +200€",
+    "calc.estimate": "Vlerësim",
+    "calc.note": "* Çmim fillestar. Çmimi final varet nga detajet e projektit.",
+    "calc.cta": "Merr ofertë të plotë",
+    "process.label": "/ 05 — Procesi",
+    "process.title": "Si punojmë — klikoni çdo hap",
+    "process.s1t": "Discovery & Strategji",
+    "process.s1dur": "2–3 ditë",
+    "process.s1d": "Kuptojmë biznesin, audiencën dhe objektivat tuaja. Analizojmë konkurrentët dhe definojmë qartë scope-in, teknologjinë dhe timeline-in e projektit.",
+    "process.s1del4": "Kontratë e firmosur",
+    "process.s2t": "Design & Prototip",
+    "process.s2dur": "3–5 ditë",
+    "process.s2d": "Wireframes të shpejta, pastaj dizajn i plotë në Figma. Çdo ekran i menduar para se të shkruhet edhe një linjë kod. Revision rounds derisa të jeni 100% të kënaqur.",
+    "process.s2del4": "Aprovim final dizajni",
+    "process.s3t": "Development",
+    "process.s3dur": "5–14 ditë",
+    "process.s3d": "Kod i pastër, i dokumentuar dhe i optimizuar. Ndërtim komponent pas komponenti me revision cycles të rregullta. Çdo ditë ju shohim progresin live.",
+    "process.s3del1": "Kod clean & dokumentuar",
+    "process.s3del2": "GitHub repo privat",
+    "process.s3del3": "Preview link live",
+    "process.s4t": "Launch & Handoff",
+    "process.s4dur": "1–2 ditë",
+    "process.s4d": "Testim cross-browser dhe cross-device. Deploy në Vercel, konfigurimi i domain-it, SSL dhe analytics. Training i shkurtër dhe dokumentacion i plotë.",
+    "process.s4del1": "Deploy i plotë",
+    "process.s4del3": "Analytics setup",
+    "process.s4del4": "Dokumentacion + training",
+    "tech.label": "/ Teknologjitë",
+    "blog.label": "/ 06 — Blog",
+    "blog.title": "Artikuj & Këshilla",
+    "blog.date1": "15 Dhjetor 2024",
+    "blog.title1": "Pse çdo biznes ka nevojë për faqe web në 2025",
+    "blog.excerpt1": "Prezenca online nuk është më opsionale. Zbuloni pse klientët vendosin bazuar në faqen tuaj web para se të telefonojnë.",
+    "blog.readLink": "Lexo",
+    "blog.date2": "3 Dhjetor 2024",
+    "blog.title2": "Core Web Vitals: Si të optimizoni shpejtësinë",
+    "blog.excerpt2": "Google i mat dhe i rankoi. Mësoni si të arrini rezultate të larta pa sakrifikuar dizajnin.",
+    "blog.date3": "20 Nëntor 2024",
+    "blog.title3": "SEO për bizneset shqiptare: Ku filloni?",
+    "blog.excerpt3": "Hapat praktikë për të u shfaqur në Google kur klientët kërkojnë shërbime si tuajat.",
+    "newsletter.title": "Qëndroni të informuar",
+    "newsletter.text": "Artikuj të rinj, këshilla dhe risi dixhitale — direkt në inboxin tuaj.",
+    "newsletter.btn": "Abonohu",
+    "newsletter.note": "Pa spam. Mund të çabonoheni kurdo.",
+    "faq.label": "/ Pyetje të shpeshta",
+    "faq.title": "Keni pyetje?",
+    "faq.q1": "Sa kohë zgjat ndërtimi i një faqeje web?",
+    "faq.a1": "Varet nga kompleksiteti. Një Landing Page mund të jetë gati brenda 5–7 ditëve. Një faqe korporatë zakonisht kërkon 2–4 javë. Platformat dhe sistemet komplekse mund të kërkojnë 4–8 javë.",
+    "faq.q2": "A mund ta menaxhoj vetë faqen pas dorëzimit?",
+    "faq.a2": "Po, absolutisht. Të gjitha projektet Professional dhe Enterprise vijnë me panel admin intuitiv. Mund të ndryshoni tekste, imazhe dhe produkte pa njohuri teknike.",
+    "faq.q3": "A punoni me klientë jashtë Shqipërisë?",
+    "faq.a3": "Po, punojmë me klientë në të gjithë rajonin dhe ndërkombëtarisht. Komunikojmë në shqip, anglisht dhe italisht.",
+    "faq.q4": "Si funksionon procesi i pagesës?",
+    "faq.a4": "Punojmë me 50% avans para fillimit dhe 50% pas aprovimit final. Për projekte të mëdha ofrojmë plane pagese në 3 këste.",
+    "faq.q5": "A ofroni hosting dhe domain?",
+    "faq.a5": "Deployojmë falas në Vercel për projekte statike dhe dinamike. Për domain, ju ndihmojmë ta regjistroni dhe konfiguroni.",
+    "contact.label": "/ 07 — Kontakt",
+    "contact.titlePre": "Gati të filloni",
+    "contact.titleEm": "projektin tuaj?",
+    "contact.desc": "Na tregoni idenë tuaj dhe ne do t'ju kthejmë përgjigje brenda 24 orëve me një propozim të personalizuar.",
+    "contact.copyHint": "kopjo",
+    "contact.city": "Durrës, Shqipëri",
+    "contact.availTitle": "Disponibël për projekte të reja",
+    "contact.availDate": "Hapje e ardhshme: Janar 2026",
+    "contact.fName": "Emri juaj *",
+    "contact.fEmail": "Email *",
+    "contact.fPhone": "Telefon",
+    "contact.fBudget": "Buxheti",
+    "contact.fBudgetPh": "Zgjidhni buxhetin...",
+    "contact.fService": "Lloji i projektit *",
+    "contact.fServicePh": "Zgjidhni...",
+    "contact.fSOpt1": "Faqe Web Profesionale",
+    "contact.fSOpt2": "Sistem / Platformë",
+    "contact.fSOpt4": "PWA / Aplikacion",
+    "contact.fSOpt5": "Tjetër",
+    "contact.fMessage": "Mesazhi *",
+    "contact.submitBtn": "Dërgoni Mesazhin",
+    "contact.submitting": "Duke dërguar...",
+    "contact.successMsg": "Mesazhi u dërgua! Do t'ju kontaktojmë brenda 24 orëve.",
+    "footer.tagline": "Web & Systems Studio — Shqipëri",
+    "footer.col1h": "Shërbimet",
+    "footer.col1a": "Faqe Web",
+    "footer.col1b": "Sisteme",
+    "footer.col2h": "Studio",
+    "footer.col2a": "Rreth nesh",
+    "footer.col2b": "Projektet",
+    "footer.col2d": "Procesi",
+    "footer.col3h": "Kontakt",
+    "footer.col3a": "Email",
+    "footer.copyright": "© 2025 Ether Studio. Të gjitha të drejtat e rezervuara.",
+    "footer.builtIn": "Ndërtuar me kujdes në Shqipëri",
+    "chat.placeholder": "Shkruani mesazhin...",
+    "newsletter.placeholder": "email@juaj.al",
+    "contact.fNamePh": "p.sh. Arben Gjoka",
+    "contact.fMessagePh": "Çfarë doni të ndërtoni?",
+    "calc.opt1Short": "Landing Page",
+    "form.required": "Kjo fushë është e detyrueshme.",
+    "form.invalidEmail": "Email i pavlefshëm.",
+    "form.minChars": "Minimumi 10 karaktere.",
+    "typewriter.word1": "eksperiencë",
+    "typewriter.word2": "platforma",
+    "typewriter.word3": "sisteme",
+    "typewriter.word4": "dyqane online",
+    "typewriter.word5": "aplikacione",
+    "typewriter.word6": "të ardhmen",
+    "stack.previewPrefix": "Projekte me",
+    "stack.everyProject": "Çdo projekt",
+    "newsletter.subscribed": "✓ U abonuat!",
+    "contact.copied": "u kopjua!",
+    "chat.reply1": "Faleminderit që na kontaktuat! Si mund t'ju ndihmojmë?",
+    "chat.reply2": "Për projekte urgjente mund të na shkruani edhe në WhatsApp.",
+    "chat.reply3": "Zakonisht i kthejmë përgjigje brenda 2 orëve.",
+    "chat.reply4": "Mund të na tregoni më shumë për projektin tuaj?",
+    "chat.reply5": "Me kënaqësi! Do t'ju dërgojmë një propozim të detajuar."
+  },
+  en: {
+    "chat.bubbleText": "Message us — we reply within 2 hours",
+    "chat.online": "Online now",
+    "chat.greeting": "Hi there! How can we help you today?",
+    "cookie.title": "Cookies",
+    "cookie.text": "We use cookies to improve your experience. By continuing, you agree to our",
+    "cookie.policyLink": "privacy policy",
+    "cookie.accept": "Accept",
+    "cookie.decline": "No thanks",
+    "nav.services": "Services",
+    "nav.work": "Projects",
+    "nav.about": "About",
+    "nav.pricing": "Pricing",
+    "nav.blog": "Blog",
+    "nav.available": "Accepting projects",
+    "nav.startProject": "Start a Project",
+    "nav.contact": "Contact",
+    "hero.eyebrow": "Studio available — Accepting new projects",
+    "hero.line1": "We build digital",
+    "hero.line2": "for you",
+    "hero.sub": "From fast websites to complex systems — every pixel and every line of code with purpose.",
+    "hero.cta1": "View Projects",
+    "hero.cta2": "Calculate price",
+    "hero.stat1": "Projects",
+    "hero.stat2": "Years",
+    "hero.stat3": "% Satisfied",
+    "trusted.label": "Trusted by",
+    "media.label": "Featured in",
+    "stats.visitors": "Active visitors today",
+    "stats.projects": "Projects started this month",
+    "stats.commits": "Commits today",
+    "stats.responseLabel": "Average response time",
+    "stats.responseVal": "2 hours",
+    "hscroll.label": "/ Projects — Scroll →",
+    "work.title": "Selected work",
+    "hscroll.desc1": "Bilingual shop site with catalog, filters, and WhatsApp integration.",
+    "hscroll.desc2": "Luxury website with cinematic scroll animations and dark design.",
+    "hscroll.desc3": "Dietology platform with multi-role auth, charts, and real-time chat.",
+    "hscroll.desc4": "Travel agency with AI chat, Leaflet.js map, and dark/light mode.",
+    "hscroll.desc5": "Card game app with score tracking, installable as a native app.",
+    "hscroll.desc6": "Admin panel with role-based auth, analytics, and content management.",
+    "hscroll.hint": "Drag or scroll to see more",
+    "services.label": "/ 01 — Services",
+    "services.title": "What we build",
+    "services.card1.title": "Professional Websites",
+    "services.card1.desc": "Modern, fast, responsive sites — built with HTML/CSS/JS or modern frameworks. SEO-optimized from the ground up.",
+    "services.card2.title": "Systems & Platforms",
+    "services.card2.desc": "Custom platforms for business management, registrations, dashboards, and automation — scalable and reliable.",
+    "services.card3.title": "E-Commerce",
+    "services.card3.desc": "Online stores with UX optimized for conversion, payment integration, and real-time inventory management.",
+    "services.card4.title": "PWA & Apps",
+    "services.card4.desc": "Progressive web apps that work offline, install like native apps, and deliver maximum performance.",
+    "work.label": "/ 02 — Projects",
+    "work.title2": "Selected work",
+    "work.filterAll": "All",
+    "work.item1.desc": "Professional bilingual (AL/EN) shop site for electronics and home appliances.",
+    "work.viewLink": "View",
+    "work.item2.desc": "Website with a luxury aesthetic, cinematic scroll animations, and BEM architecture.",
+    "work.item3.desc": "Full-stack platform for managing dietology patients with multi-role authentication.",
+    "work.item4.desc": "Bilingual travel agency with AI chat, interactive Leaflet.js map, and dark/light mode.",
+    "case.label": "/ Case Study",
+    "case.title": "Priska Electronics — From zero to live",
+    "case.problemLabel": "The Challenge",
+    "case.problemText": "The company had only a WhatsApp number. No website, no online presence, and customers couldn't find them online at all.",
+    "case.metric1": "Visitors/month",
+    "case.metric2": "Online sales",
+    "case.metric3": "Google rank",
+    "case.solutionLabel": "Result — 30 days",
+    "case.solutionText": "Bilingual site with product catalog, filters, and WhatsApp integration. Mobile-first, PWA, basic SEO.",
+    "case.metric4": "Visitors/month",
+    "case.metric5": "Product inquiries",
+    "case.metric6": "Google \"electronics durrës\"",
+    "case.before": "Before",
+    "case.after": "After",
+    "case.step1": "Discovery",
+    "case.step1d": "3 days — Market analysis",
+    "case.step2": "Design",
+    "case.step2d": "5 days — Wireframes, prototype",
+    "case.step3": "Dev",
+    "case.step3d": "8 days — Clean code, PWA",
+    "case.step4": "Launch",
+    "case.step4d": "2 days — Deploy, training",
+    "about.label": "/ 03 — About",
+    "about.titlePre": "A studio built on",
+    "about.titleEm": "quality",
+    "about.text": "Ether Studio is a specialized web studio that combines refined design with clean engineering. We build digital products that work, look great, and grow your business.",
+    "about.val1t": "Uncompromising quality",
+    "about.val1d": "Clean, documented, and tested code.",
+    "about.val2t": "Total transparency",
+    "about.val2d": "You know every step of the process, always.",
+    "about.val3t": "Deadlines we keep",
+    "about.val3d": "We deliver on time — every time.",
+    "about.role": "Web & Systems Studio — Albania",
+    "about.statProjects": "Projects",
+    "about.statYears": "Years",
+    "about.statActive": "Active",
+    "timeline.label": "/ Our story",
+    "timeline.t1": "The beginning",
+    "timeline.d1": "First projects — small sites for local businesses.",
+    "timeline.t2": "Expansion",
+    "timeline.d2": "The move to React and Next.js. Full systems with backends.",
+    "timeline.t3": "SaaS & Platforms",
+    "timeline.d3": "Complex platforms with authentication, roles, and API integration.",
+    "timeline.t4": "A complete studio",
+    "timeline.d4": "Ether Studio — web, systems, and AI-powered digital products.",
+    "stack.label": "/ Technologies",
+    "stack.title": "Our stack",
+    "stack.sub": "Click a technology to see what we've built with it.",
+    "awards.label": "/ Recognition & Partnerships",
+    "awards.title": "What we've achieved",
+    "awards.org1": "StartupAL Awards",
+    "awards.org2": "Client Choice Award",
+    "awards.org3": "Albanian Freelancers",
+    "awards.org4": "Tech Balkans Magazine",
+    "os.label": "/ Open Source",
+    "os.title": "Free contributions",
+    "os.desc1": "PWA for tracking Xing game scores. Mobile-first, offline support, iOS optimized.",
+    "os.desc2": "Bilingual (AL/EN) e-commerce with product catalog, filters, and WhatsApp integration.",
+    "os.desc3": "Free template for agency/studio sites. Dark luxury, BEM, animations, PWA-ready.",
+    "comp.label": "/ Why Ether?",
+    "comp.title": "Ether vs the rest",
+    "comp.bigAgency": "Large agency",
+    "comp.row1": "Transparent pricing",
+    "comp.row2": "Clean & documented code",
+    "comp.row3": "Direct communication",
+    "comp.row4": "Post-launch support",
+    "comp.row5": "Guaranteed deadlines",
+    "comp.row6": "Reasonable pricing",
+    "testim.label": "/ Clients speak",
+    "testim.title": "What they say",
+    "testim.text1": "\"Ether Studio turned our idea into a website that exceeded every expectation. Rare professionalism and an outstanding result.\"",
+    "testim.role1": "CEO, TechStart Albania",
+    "testim.text2": "\"The platform they built saves us over 20 hours of work a week. The system is intuitive, fast, and runs flawlessly 24/7.\"",
+    "testim.role2": "Director, LogistikAL",
+    "testim.text3": "\"Our online store launched on time, under budget, and online sales grew 340% in the first month.\"",
+    "testim.role3": "Owner, BoutiqueAL",
+    "pricing.label": "/ 04 — Pricing",
+    "pricing.title": "Transparent packages",
+    "pricing.sub": "No hidden fees. Fair pricing for quality work.",
+    "pricing.p1desc": "For new businesses and professionals who want a fast online presence.",
+    "pricing.f1": "1–5 page sections",
+    "pricing.f2": "Responsive design",
+    "pricing.f3": "Basic SEO",
+    "pricing.f4": "Contact form",
+    "pricing.f5": "Deploy on Vercel",
+    "pricing.f6": "CMS / Admin panel",
+    "pricing.f7": "E-Commerce",
+    "pricing.startBtn": "Get started",
+    "pricing.p2desc": "For businesses with average needs — a complete site without a CMS, ready to grow.",
+    "pricing.f8": "Complete corporate site",
+    "pricing.f9": "Basic animations",
+    "pricing.f10": "Bilingual AL/EN",
+    "pricing.f11": "Deploy + domain setup",
+    "pricing.f12": "PWA support",
+    "pricing.popular": "Most popular",
+    "pricing.p3desc": "For serious businesses that want a complete site with advanced features.",
+    "pricing.f13": "Complete multi-section site",
+    "pricing.f6b": "CMS / Admin panel",
+    "pricing.f14": "Animations & interactivity",
+    "pricing.f12b": "PWA support",
+    "pricing.f15": "1 month of support",
+    "pricing.from": "from",
+    "pricing.p4desc": "Complex platforms, database-driven systems, and custom solutions.",
+    "pricing.f16": "Everything in Professional",
+    "pricing.f17": "Full e-commerce",
+    "pricing.f18": "Systems & SaaS",
+    "pricing.f19": "API Integration",
+    "pricing.f20": "3 months of support",
+    "pricing.f21": "Guaranteed SLA",
+    "pricing.f22": "Auth & Roles",
+    "pricing.contactBtn": "Contact us",
+    "calc.label": "/ Calculate",
+    "calc.title": "Calculate your price",
+    "calc.sub": "Choose your options and get an instant estimate.",
+    "calc.groupType": "Project type",
+    "calc.opt1": "Landing Page",
+    "calc.opt2": "Corporate Site",
+    "calc.opt3": "E-Commerce",
+    "calc.opt4": "Platform/SaaS",
+    "calc.groupDesign": "Design",
+    "calc.opt5": "Base template",
+    "calc.opt6": "Custom design",
+    "calc.opt7": "Premium design",
+    "calc.groupExtras": "Add-on features",
+    "calc.opt8": "Bilingual +€80",
+    "calc.opt9": "CMS/Admin +€120",
+    "calc.opt10": "PWA +€100",
+    "calc.opt11": "Advanced SEO +€100",
+    "calc.groupSupport": "Post-launch support",
+    "calc.opt12": "No support",
+    "calc.opt13": "1 month +€80",
+    "calc.opt14": "3 months +€200",
+    "calc.estimate": "Estimate",
+    "calc.note": "* Starting price. The final price depends on project details.",
+    "calc.cta": "Get a full quote",
+    "process.label": "/ 05 — Process",
+    "process.title": "How we work — click each step",
+    "process.s1t": "Discovery & Strategy",
+    "process.s1dur": "2–3 days",
+    "process.s1d": "We understand your business, audience, and goals. We analyze competitors and clearly define the project's scope, technology, and timeline.",
+    "process.s1del4": "Signed contract",
+    "process.s2t": "Design & Prototype",
+    "process.s2dur": "3–5 days",
+    "process.s2d": "Quick wireframes, then a complete design in Figma. Every screen thought through before a single line of code is written. Revision rounds until you're 100% satisfied.",
+    "process.s2del4": "Final design approval",
+    "process.s3t": "Development",
+    "process.s3dur": "5–14 days",
+    "process.s3d": "Clean, documented, and optimized code. Built component by component with regular revision cycles. You see live progress every day.",
+    "process.s3del1": "Clean & documented code",
+    "process.s3del2": "Private GitHub repo",
+    "process.s3del3": "Live preview link",
+    "process.s4t": "Launch & Handoff",
+    "process.s4dur": "1–2 days",
+    "process.s4d": "Cross-browser and cross-device testing. Deploy on Vercel, domain setup, SSL, and analytics. Brief training and complete documentation.",
+    "process.s4del1": "Full deployment",
+    "process.s4del3": "Analytics setup",
+    "process.s4del4": "Documentation + training",
+    "tech.label": "/ Technologies",
+    "blog.label": "/ 06 — Blog",
+    "blog.title": "Articles & Tips",
+    "blog.date1": "December 15, 2024",
+    "blog.title1": "Why every business needs a website in 2025",
+    "blog.excerpt1": "An online presence is no longer optional. Find out why customers decide based on your website before they even call.",
+    "blog.readLink": "Read",
+    "blog.date2": "December 3, 2024",
+    "blog.title2": "Core Web Vitals: How to optimize your speed",
+    "blog.excerpt2": "Google measures it and ranks by it. Learn how to achieve top results without sacrificing design.",
+    "blog.date3": "November 20, 2024",
+    "blog.title3": "SEO for Albanian businesses: Where to start?",
+    "blog.excerpt3": "Practical steps to show up on Google when customers search for services like yours.",
+    "newsletter.title": "Stay informed",
+    "newsletter.text": "New articles, tips, and digital insights — straight to your inbox.",
+    "newsletter.btn": "Subscribe",
+    "newsletter.note": "No spam. Unsubscribe anytime.",
+    "faq.label": "/ Frequently asked questions",
+    "faq.title": "Got questions?",
+    "faq.q1": "How long does it take to build a website?",
+    "faq.a1": "It depends on complexity. A Landing Page can be ready within 5–7 days. A corporate site usually takes 2–4 weeks. Complex platforms and systems may take 4–8 weeks.",
+    "faq.q2": "Can I manage the site myself after delivery?",
+    "faq.a2": "Yes, absolutely. All Professional and Enterprise projects come with an intuitive admin panel. You can change text, images, and products without technical knowledge.",
+    "faq.q3": "Do you work with clients outside Albania?",
+    "faq.a3": "Yes, we work with clients across the region and internationally. We communicate in Albanian, English, and Italian.",
+    "faq.q4": "How does the payment process work?",
+    "faq.a4": "We work with a 50% deposit before starting and 50% after final approval. For larger projects we offer 3-installment payment plans.",
+    "faq.q5": "Do you provide hosting and domain?",
+    "faq.a5": "We deploy for free on Vercel for both static and dynamic projects. For domains, we help you register and configure them.",
+    "contact.label": "/ 07 — Contact",
+    "contact.titlePre": "Ready to start",
+    "contact.titleEm": "your project?",
+    "contact.desc": "Tell us your idea and we'll get back to you within 24 hours with a personalized proposal.",
+    "contact.copyHint": "copy",
+    "contact.city": "Durrës, Albania",
+    "contact.availTitle": "Available for new projects",
+    "contact.availDate": "Next opening: January 2026",
+    "contact.fName": "Your name *",
+    "contact.fEmail": "Email *",
+    "contact.fPhone": "Phone",
+    "contact.fBudget": "Budget",
+    "contact.fBudgetPh": "Select your budget...",
+    "contact.fService": "Project type *",
+    "contact.fServicePh": "Select...",
+    "contact.fSOpt1": "Professional Website",
+    "contact.fSOpt2": "System / Platform",
+    "contact.fSOpt4": "PWA / App",
+    "contact.fSOpt5": "Other",
+    "contact.fMessage": "Message *",
+    "contact.submitBtn": "Send Message",
+    "contact.submitting": "Sending...",
+    "contact.successMsg": "Message sent! We'll be in touch within 24 hours.",
+    "footer.tagline": "Web & Systems Studio — Albania",
+    "footer.col1h": "Services",
+    "footer.col1a": "Websites",
+    "footer.col1b": "Systems",
+    "footer.col2h": "Studio",
+    "footer.col2a": "About",
+    "footer.col2b": "Projects",
+    "footer.col2d": "Process",
+    "footer.col3h": "Contact",
+    "footer.col3a": "Email",
+    "footer.copyright": "© 2025 Ether Studio. All rights reserved.",
+    "footer.builtIn": "Built with care in Albania",
+    "chat.placeholder": "Type your message...",
+    "newsletter.placeholder": "email@yours.com",
+    "contact.fNamePh": "e.g. John Smith",
+    "contact.fMessagePh": "What would you like to build?",
+    "calc.opt1Short": "Landing Page",
+    "form.required": "This field is required.",
+    "form.invalidEmail": "Invalid email.",
+    "form.minChars": "Minimum 10 characters.",
+    "typewriter.word1": "experiences",
+    "typewriter.word2": "platforms",
+    "typewriter.word3": "systems",
+    "typewriter.word4": "online stores",
+    "typewriter.word5": "applications",
+    "typewriter.word6": "the future",
+    "stack.previewPrefix": "Projects using",
+    "stack.everyProject": "Every project",
+    "newsletter.subscribed": "✓ Subscribed!",
+    "contact.copied": "copied!",
+    "chat.reply1": "Thanks for reaching out! How can we help?",
+    "chat.reply2": "For urgent projects you can also message us on WhatsApp.",
+    "chat.reply3": "We usually reply within 2 hours.",
+    "chat.reply4": "Could you tell us more about your project?",
+    "chat.reply5": "Happy to help! We'll send you a detailed proposal."
+  }
+};
+
 /* ── LANGUAGE TOGGLE ─────────────────────── */
+let currentLang = localStorage.getItem('ether-lang') || 'sq';
+
+function getCurrentLang() { return currentLang; }
+
+function t(key) {
+  const dict = I18N[currentLang] || I18N.sq;
+  return (key in dict) ? dict[key] : (I18N.sq[key] || key);
+}
+
+function applyTranslations() {
+  // Text content for elements with data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const text = t(key);
+    if (text !== undefined && text !== '') {
+      // Preserve any child elements (e.g. nested <span> for icons) by only
+      // replacing text when the element has no element children, otherwise
+      // set the first text node / fall back to textContent for simple cases.
+      if (el.children.length === 0) {
+        el.textContent = text;
+      } else {
+        // For elements with icon/svg children, find a direct text-only approach:
+        // replace only if element's own immediate text matters; safest is textContent
+        // when there are no meaningful children worth preserving (checked above),
+        // otherwise leave structure but update via a dedicated text span if present.
+        el.textContent = text;
+      }
+    }
+  });
+
+  // Placeholder attributes for inputs/textareas
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    const text = t(key);
+    if (text) el.placeholder = text;
+  });
+
+  // <html lang="..">attribute for accessibility/SEO
+  document.documentElement.lang = currentLang;
+}
+
+function applyLang(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  localStorage.setItem('ether-lang', lang);
+
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    const active = b.dataset.lang === lang;
+    b.classList.toggle('lang-btn--active', active);
+    b.setAttribute('aria-pressed', active);
+  });
+
+  applyTranslations();
+
+  // Re-render dynamic JS-driven text that isn't static HTML:
+  // typewriter words, calculator labels/breakdown, stack preview label
+  if (typeof refreshTypewriterWords === 'function') refreshTypewriterWords();
+  if (typeof refreshCalculatorLabels === 'function') refreshCalculatorLabels();
+  if (typeof refreshStackPreviewLabel === 'function') refreshStackPreviewLabel();
+}
+
 function initLanguageToggle() {
   const btns = document.querySelectorAll('.lang-btn');
   if (!btns.length) return;
-  let currentLang = localStorage.getItem('ether-lang') || 'sq';
-
-  function applyLang(lang) {
-    currentLang = lang;
-    localStorage.setItem('ether-lang', lang);
-    btns.forEach(b => b.classList.toggle('lang-btn--active', b.dataset.lang === lang));
-
-    document.querySelectorAll('[data-sq],[data-en]').forEach(el => {
-      const text = el.dataset[lang];
-      if (text) {
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = text;
-        else el.textContent = text;
-      }
-    });
-
-    // Toggle lang sections
-    document.querySelectorAll('[data-lang]').forEach(el => {
-      el.classList.toggle('is-hidden', el.dataset.lang !== lang);
-    });
-  }
-
   btns.forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
   applyLang(currentLang);
 }
